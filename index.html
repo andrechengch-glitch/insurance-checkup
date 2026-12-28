@@ -58,13 +58,13 @@
   .fld label span { font-weight: 400; color: var(--faint); }
   .inp, textarea {
     width: 100%; border: 1px solid var(--rule-strong); border-radius: 8px;
-    padding: 9px 11px; font: 15px/1.35 inherit; color: var(--ink); background: var(--panel);
+    padding: 9px 11px; font: 16px/1.35 inherit; color: var(--ink); background: var(--panel);
     outline: none;
   }
   .inp:focus, textarea:focus { border-color: var(--navy); background: #fff; }
   .rm-wrap { display: flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 0 10px; }
   .rm-wrap span { font-size: 12.5px; color: var(--faint); font-weight: 600; }
-  .rm-wrap input { border: 0; background: transparent; padding: 9px 0; width: 100%; font: 15px/1.35 inherit; color: var(--ink); outline: none; }
+  .rm-wrap input { border: 0; background: transparent; padding: 9px 0; width: 100%; font: 16px/1.35 inherit; color: var(--ink); outline: none; }
 
   .cov-card {
     margin-top: 12px; border: 1px solid var(--rule-strong); border-top: 3px solid var(--accent);
@@ -105,9 +105,15 @@
 
   .preview {
     background: var(--navy); color: #fff; border-radius: 10px; padding: 13px 14px;
-    border-top: 3px solid var(--accent); font-size: 12.5px; line-height: 1.5; white-space: pre-line;
+    border-top: 3px solid var(--accent); font-size: 12.6px; line-height: 1.55; white-space: pre-line;
   }
-  .preview-lbl { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #e2cfa8; font-weight: 700; margin-bottom: 6px; display: block; }
+  .preview strong { color: #fff; font-weight: 700; }
+  .preview-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .preview-lbl { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #e2cfa8; font-weight: 700; }
+  .copy-btn {
+    border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff;
+    border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
 
   .sticky {
     position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
@@ -173,8 +179,8 @@ const WHATSAPP_NUMBER = '';
         </div>
       </div>
       <div class="fld">
-        <label data-t="lExistAmt">Rough existing Life / CI cover <span>(optional)</span></label>
-        <div class="rm-wrap"><span>RM</span><input id="f-exist" type="number" placeholder="e.g. 100000" oninput="renderPreview()"></div>
+        <label data-t="lExistAmt">Rough existing Life / CI cover (optional)</label>
+        <div class="rm-wrap"><span>RM</span><input id="f-exist" type="number" inputmode="numeric" min="0" data-ph="phExist" placeholder="e.g. 100000" oninput="renderPreview()"></div>
       </div>
     </div>
 
@@ -193,7 +199,7 @@ const WHATSAPP_NUMBER = '';
       </div>
       <div class="fld">
         <label data-t="lCurPrem">Current monthly premium</label>
-        <div class="rm-wrap"><span>RM</span><input id="f-curprem" type="number" placeholder="e.g. 350" oninput="renderPreview()"></div>
+        <div class="rm-wrap"><span>RM</span><input id="f-curprem" type="number" inputmode="numeric" min="0" data-ph="phCurPrem" placeholder="e.g. 350" oninput="renderPreview()"></div>
       </div>
       <div class="fld">
         <label data-t="lRvWhy">Main reason for reviewing</label>
@@ -213,8 +219,8 @@ const WHATSAPP_NUMBER = '';
     <span class="step-tag" data-t="s2tag">Step 2 of 4</span>
     <h2 data-t="s2h">Quick details for your quote</h2>
     <div class="grid2">
-      <div class="fld" style="margin-top:0"><label data-t="lName">Your name</label><input class="inp" id="f-name" placeholder="e.g. Alex" oninput="renderPreview()"></div>
-      <div class="fld" style="margin-top:0"><label data-t="lAge">Age (last birthday)</label><input class="inp" id="f-age" type="number" min="1" max="80" placeholder="e.g. 38" oninput="renderPreview()"></div>
+      <div class="fld" style="margin-top:0"><label data-t="lName">Your name</label><input class="inp" id="f-name" data-ph="phName" placeholder="e.g. Alex" oninput="renderPreview()"></div>
+      <div class="fld" style="margin-top:0"><label data-t="lAge">Age (last birthday)</label><input class="inp" id="f-age" type="number" inputmode="numeric" min="1" max="80" data-ph="phAge" placeholder="e.g. 38" oninput="renderPreview()"></div>
     </div>
     <div class="grid2">
       <div class="fld">
@@ -240,22 +246,22 @@ const WHATSAPP_NUMBER = '';
       </div>
     </div>
     <div class="fld hidden" id="health-note-wrap">
-      <label data-t="lHNote">Brief health note <span>(optional — for accurate pre-check)</span></label>
-      <input class="inp" id="f-hnote" placeholder="e.g. high blood pressure, cholesterol, past surgery" oninput="renderPreview()">
+      <label data-t="lHNote">Brief health note (optional)</label>
+      <input class="inp" id="f-hnote" data-ph="phHNote" placeholder="e.g. high blood pressure, cholesterol, past surgery" oninput="renderPreview()">
     </div>
     <div class="grid2">
       <div class="fld">
         <label data-t="lSpend">Monthly household spending</label>
-        <div class="rm-wrap"><span>RM</span><input id="f-spend" type="number" placeholder="4000" oninput="renderPreview()"></div>
+        <div class="rm-wrap"><span>RM</span><input id="f-spend" type="number" inputmode="numeric" min="0" placeholder="4000" oninput="renderPreview()"></div>
       </div>
       <div class="fld">
         <label data-t="lBudget">Desired monthly budget</label>
-        <div class="rm-wrap"><span>RM</span><input id="f-budget" type="number" placeholder="300" oninput="renderPreview()"></div>
+        <div class="rm-wrap"><span>RM</span><input id="f-budget" type="number" inputmode="numeric" min="0" placeholder="300" oninput="renderPreview()"></div>
       </div>
     </div>
     <div class="fld">
       <label data-t="lKids">Children / dependants</label>
-      <input class="inp" id="f-kids" type="number" min="0" max="10" placeholder="0" oninput="renderPreview()">
+      <input class="inp" id="f-kids" type="number" inputmode="numeric" min="0" max="10" placeholder="0" oninput="renderPreview()">
     </div>
   </section>
 
@@ -273,21 +279,25 @@ const WHATSAPP_NUMBER = '';
       <button class="pill" onclick="toggleCov('ret', this)"><b data-t="cRet">Retirement</b><small data-t="cRetS">Future monthly spending</small></button>
     </div>
 
-    <!-- Protection Detail (Life, TPD, CI, PA separate) -->
+    <!-- Protection Detail (Life, TPD, CI, PA separate + "Not sure" toggle) -->
     <div class="cov-card" id="card-prot">
       <div class="cov-head"><h3 data-t="cProt">Protection</h3><span>Life · TPD · CI · PA</span></div>
-
+      <div class="chip-row" style="margin-top:2px;margin-bottom:6px">
+        <button class="chip on" onclick="setProtMode('pick', this)" data-t="pmPick">Choose my amounts</button>
+        <button class="chip" onclick="setProtMode('advise', this)" data-t="pmAdvise">Not sure, let Andre advise</button>
+      </div>
+      <div id="prot-sliders">
       <div class="shead"><label data-t="lLife">Desired Life cover</label><output id="o-life">RM 200,000</output></div>
       <input type="range" id="r-life" min="0" max="1500000" step="50000" value="200000" oninput="updSliders()">
-      <div class="srange"><span>None</span><span>RM 500k</span><span>RM 1.5M</span></div>
+      <div class="srange"><span data-t="sNone">None</span><span>RM 500k</span><span>RM 1.5M</span></div>
 
       <div class="shead"><label data-t="lTPD">Desired TPD + OAD cover</label><output id="o-tpd">RM 200,000</output></div>
       <input type="range" id="r-tpd" min="0" max="1500000" step="50000" value="200000" oninput="updSliders()">
-      <div class="srange"><span>None</span><span>RM 500k</span><span>RM 1.5M</span></div>
+      <div class="srange"><span data-t="sNone">None</span><span>RM 500k</span><span>RM 1.5M</span></div>
 
       <div class="shead"><label data-t="lCI">Desired Critical Illness (CI)</label><output id="o-ci">RM 150,000</output></div>
       <input type="range" id="r-ci" min="0" max="1000000" step="50000" value="150000" oninput="updSliders()">
-      <div class="srange"><span>None</span><span>RM 300k</span><span>RM 1M</span></div>
+      <div class="srange"><span data-t="sNone">None</span><span>RM 300k</span><span>RM 1M</span></div>
 
       <div class="fld">
         <label data-t="lCIStage">CI Stage preference</label>
@@ -299,7 +309,9 @@ const WHATSAPP_NUMBER = '';
 
       <div class="shead"><label data-t="lPA">Personal Accident (PA)</label><output id="o-pa">RM 100,000</output></div>
       <input type="range" id="r-pa" min="0" max="500000" step="50000" value="100000" oninput="updSliders()">
-      <div class="srange"><span>None</span><span>RM 250k</span><span>RM 500k</span></div>
+      <div class="srange"><span data-t="sNone">None</span><span>RM 250k</span><span>RM 500k</span></div>
+      </div>
+      <p class="hint hidden" id="prot-advise-note" data-t="pmNote">No problem. Andre will suggest suitable cover amounts based on your age, spending and budget.</p>
     </div>
 
     <!-- Medical Card Detail (RM 180 / RM 200, RM 2.5k / RM 5k, MediCash ILP only) -->
@@ -372,7 +384,7 @@ const WHATSAPP_NUMBER = '';
     <!-- Savings / Education Detail -->
     <div class="cov-card hidden" id="card-sav">
       <div class="cov-head"><h3 data-t="cSav">Savings / Education</h3><span>HLA Wealth &amp; Savings</span></div>
-      <div class="fld" style="margin-top:4px"><label data-t="lGoal">What are you saving for?</label><input class="inp" id="f-sgoal" placeholder="e.g. Child university fund" oninput="renderPreview()"></div>
+      <div class="fld" style="margin-top:4px"><label data-t="lGoal">What are you saving for?</label><input class="inp" id="f-sgoal" data-ph="phGoal" placeholder="e.g. Child university fund" oninput="renderPreview()"></div>
       <div class="shead"><label data-t="lSTarget">Target fund amount</label><output id="o-sav">RM 150,000</output></div>
       <input type="range" id="r-sav" min="50000" max="1000000" step="25000" value="150000" oninput="updSliders()">
       <div class="srange"><span>RM 50k</span><span>RM 300k</span><span>RM 1M</span></div>
@@ -420,8 +432,8 @@ const WHATSAPP_NUMBER = '';
         </div>
       </div>
       <div class="fld">
-        <label data-t="lRTarget">Desired retirement saving target <span>(optional lump sum)</span></label>
-        <div class="rm-wrap"><span>RM</span><input id="f-rtarget" type="number" placeholder="e.g. 1000000" oninput="renderPreview()"></div>
+        <label data-t="lRTarget">Desired retirement saving target (optional)</label>
+        <div class="rm-wrap"><span>RM</span><input id="f-rtarget" type="number" inputmode="numeric" min="0" data-ph="phRTarget" placeholder="e.g. 1000000" oninput="renderPreview()"></div>
       </div>
       <div class="calc-pill" id="ret-est"></div>
     </div>
@@ -457,12 +469,18 @@ const WHATSAPP_NUMBER = '';
     <span class="step-tag" data-t="s4tag">Step 4 of 4</span>
     <h2 data-t="s4h">Existing cover or questions</h2>
     <div class="fld" style="margin-top:8px">
-      <label data-t="lNotes">Anything else I should know? <span>(optional)</span></label>
-      <textarea id="f-notes" placeholder="e.g. Already have company medical card, or want to compare with my current policy..." oninput="renderPreview()"></textarea>
+      <label data-t="lNotes">Anything else I should know? (optional)</label>
+      <textarea id="f-notes" data-ph="phNotes" placeholder="e.g. Already have company medical card, or want to compare with my current policy..." oninput="renderPreview()"></textarea>
     </div>
 
     <div class="fld" style="margin-top:14px">
-      <div class="preview"><span class="preview-lbl" data-t="prevLbl">Summary that will be sent to Andre</span><span id="prev-txt"></span></div>
+      <div class="preview">
+        <div class="preview-top">
+          <span class="preview-lbl" data-t="prevLbl">Summary that will be sent to Andre</span>
+          <button class="copy-btn" id="copy-btn" onclick="copySummary()" data-t="copyBtn">Copy</button>
+        </div>
+        <div id="prev-txt"></div>
+      </div>
     </div>
   </section>
 </div>
@@ -480,6 +498,7 @@ const S = {
   lang: 'en',
   purposeMode: 'new',
   purpose: 'New policy',
+  protMode: 'pick',
   tuIns: 'HLA',
   tuHave: { 'Medical Card': true, 'Life': false, 'Critical Illness': false, 'PA': false },
   rvIns: 'HLA',
@@ -522,6 +541,8 @@ const T = {
     cMlta: 'MLTA', cMltaS: 'Home loan protection', cLeg: 'Legacy Plan', cLegS: 'Estate & wealth transfer',
     cSav: 'Savings / Education', cSavS: 'Child university or lump sum', cRet: 'Retirement', cRetS: 'Future monthly spending',
     lLife: 'Desired Life cover', lTPD: 'Desired TPD + OAD cover', lCI: 'Desired Critical Illness (CI)',
+    pmPick: 'Choose my amounts', pmAdvise: 'Not sure, let ' + AGENT_NAME + ' advise', sNone: 'None',
+    pmNote: 'No problem. ' + AGENT_NAME + ' will suggest suitable cover amounts based on your age, spending and budget.',
     lCIStage: 'CI Stage preference', ciAdv: 'Advanced stage', ciMulti: 'Early + Advanced', lPA: 'Personal Accident (PA)',
     lRoom: 'Preferred room & plan', lDed: 'Deductible (once per rider year)',
     dedHint: 'Outpatient cancer, kidney dialysis & emergency evacuation are exempt from deductible.',
@@ -534,8 +555,11 @@ const T = {
     lGoal: 'What are you saving for?', lSTarget: 'Target fund amount', lSHorizon: 'When do you need the money?',
     lRSpend: "Desired monthly spending in retirement (today's RM)", lRAge: 'Target retirement age', lRYrs: 'Years in retirement (surviving years)',
     lRTarget: 'Desired retirement saving target (optional)',
-    s4tag: 'Step 4 of 4', s4h: 'Existing cover or questions', lNotes: 'Anything else I should know?',
-    prevLbl: 'Summary that will be sent to ' + AGENT_NAME,
+    s4tag: 'Step 4 of 4', s4h: 'Existing cover or questions', lNotes: 'Anything else I should know? (optional)',
+    prevLbl: 'Summary that will be sent to ' + AGENT_NAME, copyBtn: 'Copy',
+    phName: 'e.g. Alex', phAge: 'e.g. 38', phExist: 'e.g. 100000', phCurPrem: 'e.g. 350',
+    phHNote: 'e.g. high blood pressure, cholesterol, past surgery', phGoal: 'e.g. Child university fund',
+    phRTarget: 'e.g. 1000000', phNotes: 'e.g. Already have company medical card, or want to compare with my current policy...',
     faqH: 'Frequently asked questions',
     q1: '1. Will I be pressured to buy, and is my data saved online?',
     a1: 'No. This only helps Andre prepare an accurate comparison before you meet. There is no obligation to buy, and nothing you type is saved on any server.',
@@ -569,6 +593,8 @@ const T = {
     cMlta: 'MLTA 房贷保障', cMltaS: '保障房屋贷款', cLeg: '传承规划', cLegS: '资产与家族传承',
     cSav: '储蓄 / 教育基金', cSavS: '孩子升学或长期储备', cRet: '退休规划', cRetS: '未来每月退休开销',
     lLife: '期望人寿保额', lTPD: '期望残疾（TPD + OAD）保额', lCI: '期望重大疾病（CI）保额',
+    pmPick: '自选保额', pmAdvise: '不确定，请 ' + AGENT_NAME + ' 建议', sNone: '不需要',
+    pmNote: '没问题，' + AGENT_NAME + ' 会根据您的年龄、开销与预算为您建议合适保额。',
     lCIStage: '重疾保障类型', ciAdv: '晚期重疾', ciMulti: '早期 + 晚期重疾', lPA: '个人意外险（PA）',
     lRoom: '期望住院病房与方案', lDed: '每年自付额（Deductible）',
     dedHint: '门诊癌症治疗、洗肾及紧急医疗撤离均豁免自付额。',
@@ -581,8 +607,11 @@ const T = {
     lGoal: '储蓄目标', lSTarget: '目标储备金额', lSHorizon: '预计几时动用？',
     lRSpend: '期望退休后每月开销（今日币值）', lRAge: '目标退休年龄', lRYrs: '退休生活年数（存活年数）',
     lRTarget: '期望退休储蓄目标（选填总额）',
-    s4tag: '第 4 步（共 4 步）', s4h: '现有保单或疑问', lNotes: '还有什么想告诉我的吗？',
-    prevLbl: '将发送给 ' + AGENT_NAME + ' 的需求摘要',
+    s4tag: '第 4 步（共 4 步）', s4h: '现有保单或疑问', lNotes: '还有什么想告诉我的吗？（选填）',
+    prevLbl: '将发送给 ' + AGENT_NAME + ' 的需求摘要', copyBtn: '复制',
+    phName: '例如：陈先生', phAge: '例如：38', phExist: '例如：100000', phCurPrem: '例如：350',
+    phHNote: '例如：高血压、胆固醇、曾动过手术', phGoal: '例如：孩子大学基金',
+    phRTarget: '例如：1000000', phNotes: '例如：已有公司医药卡，或想对比现有保单...',
     faqH: '常见问题（Q&A）',
     q1: '1. 发给您之后会有推销压力吗？资料会存在网上吗？',
     a1: '不会。这只是帮助 Andre 在见面前为您准备准确的方案对比，没有任何购买义务；您填写的资料也完全不会保存在任何服务器上。',
@@ -608,6 +637,19 @@ function toggleLang() {
     const k = el.getAttribute('data-t');
     if (dict[k]) el.textContent = dict[k];
   });
+  document.querySelectorAll('[data-ph]').forEach(el => {
+    const k = el.getAttribute('data-ph');
+    if (dict[k]) el.setAttribute('placeholder', dict[k]);
+  });
+  document.querySelectorAll('.chip').forEach(ch => {
+    const raw = ch.dataset.orig || (ch.dataset.orig = ch.textContent);
+    if (S.lang === 'zh') {
+      if (/^\d+\s*yrs$/.test(raw)) ch.textContent = raw.replace(/\s*yrs$/, ' 年');
+      else if (/^Age\s*\d+$/.test(raw)) ch.textContent = raw.replace(/^Age\s*/, '') + ' 岁';
+    } else if (/^\d+\s*yrs$|^Age\s*\d+$/.test(raw)) {
+      ch.textContent = raw;
+    }
+  });
   const h3 = document.getElementById('s3-heading');
   h3.textContent = S.purposeMode === 'topup' ? dict.s3hTopup : S.purposeMode === 'review' ? dict.s3hReview : dict.s3h;
   updSliders();
@@ -623,6 +665,15 @@ function setPurpose(mode, btn) {
   const h3 = document.getElementById('s3-heading');
   const dict = T[S.lang];
   h3.textContent = mode === 'topup' ? dict.s3hTopup : mode === 'review' ? dict.s3hReview : dict.s3h;
+  renderPreview();
+}
+
+function setProtMode(mode, btn) {
+  S.protMode = mode;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('prot-sliders').classList.toggle('hidden', mode === 'advise');
+  document.getElementById('prot-advise-note').classList.toggle('hidden', mode !== 'advise');
   renderPreview();
 }
 
@@ -710,11 +761,12 @@ function updSliders() {
 }
 
 function buildMessage() {
+  const posNum = id => { const v = +document.getElementById(id).value; return v > 0 ? Math.round(v) : 0; };
   const name = document.getElementById('f-name').value.trim() || '(not entered)';
-  const age = document.getElementById('f-age').value.trim() || '(not entered)';
-  const spend = document.getElementById('f-spend').value.trim();
-  const budget = document.getElementById('f-budget').value.trim();
-  const kids = document.getElementById('f-kids').value.trim();
+  const age = posNum('f-age') || '(not entered)';
+  const spend = posNum('f-spend');
+  const budget = posNum('f-budget');
+  const kids = posNum('f-kids');
   const hnote = document.getElementById('f-hnote').value.trim();
   const notes = document.getElementById('f-notes').value.trim();
 
@@ -729,33 +781,37 @@ function buildMessage() {
   ];
   if (S.purposeMode === 'topup') {
     const have = Object.keys(S.tuHave).filter(k => S.tuHave[k]);
-    const exist = document.getElementById('f-exist').value.trim();
-    out.push(`*Existing cover:* ${S.tuIns}${have.length ? ' (' + have.join(', ') + ')' : ''}${exist ? ' | ~' + rm(+exist) : ''}`);
+    const exist = posNum('f-exist');
+    out.push(`*Existing cover:* ${S.tuIns}${have.length ? ' (' + have.join(', ') + ')' : ''}${exist ? ' | ~' + rm(exist) : ''}`);
   } else if (S.purposeMode === 'review') {
-    const cp = document.getElementById('f-curprem').value.trim();
-    out.push(`*Current policy:* ${S.rvIns}${cp ? ' | ' + rm(+cp) + '/mo' : ''} | Reason: ${S.rvWhy}`);
+    const cp = posNum('f-curprem');
+    out.push(`*Current policy:* ${S.rvIns}${cp ? ' | ' + rm(cp) + '/mo' : ''} | Reason: ${S.rvWhy}`);
   }
   out.push(
     `*Client:* ${name} | Age ${age} | ${S.gender} | ${S.smoke}`,
     `*Health:* ${healthStr}`,
-    `*Dependants:* ${kids || '0'}`,
-    `*Monthly spending:* ${spend ? rm(+spend) + '/mo' : 'Not entered'}`,
-    `*Desired budget:* ${budget ? rm(+budget) + '/mo' : 'Open / please advise'}`,
+    `*Dependants:* ${kids}`,
+    `*Monthly spending:* ${spend ? rm(spend) + '/mo' : 'Not entered'}`,
+    `*Desired budget:* ${budget ? rm(budget) + '/mo' : 'Open / please advise'}`,
   );
 
   let sec = 0;
   if (S.cov.prot) {
     sec++;
-    const life = +document.getElementById('r-life').value;
-    const tpd = +document.getElementById('r-tpd').value;
-    const ci = +document.getElementById('r-ci').value;
-    const pa = +document.getElementById('r-pa').value;
     out.push(`\n*${sec}. Protection*`);
-    if (life) out.push(`- Life: ${rm(life)}`);
-    if (tpd) out.push(`- TPD + OAD: ${rm(tpd)}`);
-    if (ci) out.push(`- Critical Illness: ${rm(ci)} (${S.cistage})`);
-    if (pa) out.push(`- Personal Accident (PA): ${rm(pa)}`);
-    if (!life && !tpd && !ci && !pa) out.push(`- Please advise cover amounts`);
+    if (S.protMode === 'advise') {
+      out.push(`- Cover amounts: Not sure, please advise based on age, spending & budget`);
+    } else {
+      const life = +document.getElementById('r-life').value;
+      const tpd = +document.getElementById('r-tpd').value;
+      const ci = +document.getElementById('r-ci').value;
+      const pa = +document.getElementById('r-pa').value;
+      if (life) out.push(`- Life: ${rm(life)}`);
+      if (tpd) out.push(`- TPD + OAD: ${rm(tpd)}`);
+      if (ci) out.push(`- Critical Illness: ${rm(ci)} (${S.cistage})`);
+      if (pa) out.push(`- Personal Accident (PA): ${rm(pa)}`);
+      if (!life && !tpd && !ci && !pa) out.push(`- Please advise cover amounts`);
+    }
   }
   if (S.cov.med) {
     sec++;
@@ -811,9 +867,22 @@ function checkReady() {
   return { ok, name, age, anyCov };
 }
 
+const escHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
 function renderPreview() {
-  document.getElementById('prev-txt').textContent = buildMessage();
+  const msg = buildMessage();
+  document.getElementById('prev-txt').innerHTML = escHtml(msg).replace(/\*([^*]+)\*/g, '<strong>$1</strong>');
   checkReady();
+}
+
+function copySummary() {
+  const btn = document.getElementById('copy-btn');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(buildMessage()).then(() => {
+      btn.textContent = S.lang === 'zh' ? '已复制' : 'Copied!';
+      setTimeout(() => { btn.textContent = T[S.lang].copyBtn; }, 1600);
+    });
+  }
 }
 
 function sendWA(e) {
@@ -830,7 +899,7 @@ function sendWA(e) {
     return;
   }
   const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=` : 'https://wa.me/?text=';
-  window.open(base + encodeURIComponent(buildMessage()), '_blank');
+  window.location.href = base + encodeURIComponent(buildMessage());
 }
 
 const initP = new URLSearchParams(location.search).get('purpose');
