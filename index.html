@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Insurance Needs Checkup — Prepared by Andre</title>
+<style>
+  :root {
+    --ink: #141923; --body: #333945; --muted: #525866; --faint: #757b88;
+    --rule: #e6e2da; --rule-strong: #cfc8bc; --panel: #f7f5f0;
+    --navy: #162a45; --navy-tint: #eef2f6; --accent: #a6844e; --wa: #16a34a;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: #e9e6df; color: var(--body);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .shell { max-width: 440px; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 98px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 18px; border-bottom: 1px solid var(--rule);
+    font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
+  }
+  .lang-btn {
+    border: 1px solid var(--rule-strong); background: var(--panel); color: var(--navy);
+    border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .hero { padding: 20px 18px 16px; border-bottom: 6px solid var(--panel); }
+  h1, h2, h3 { font-family: ui-serif, "New York", Georgia, serif; color: var(--navy); margin: 0; line-height: 1.2; }
+  h1 { font-size: 24px; margin-bottom: 6px; }
+  h2 { font-size: 17.5px; margin-bottom: 4px; }
+  h3 { font-size: 14.5px; margin-bottom: 8px; }
+  .lead { font-size: 13.8px; color: var(--muted); margin: 0; }
+  .sec { padding: 18px; border-bottom: 6px solid var(--panel); }
+  .step-tag {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 4px;
+  }
+  .hidden { display: none !important; }
+
+  .pills { display: grid; gap: 8px; margin-top: 10px; }
+  .pills.c2 { grid-template-columns: 1fr 1fr; }
+  .pills.c3 { grid-template-columns: repeat(3, 1fr); }
+  .pill {
+    border: 1.5px solid var(--rule); border-radius: 10px; padding: 9px 11px;
+    background: #fff; text-align: left; cursor: pointer; font: inherit; color: var(--ink);
+    transition: border-color .12s, background .12s;
+  }
+  .pill.on { border-color: var(--accent); background: var(--panel); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pill b { display: block; font-size: 13.8px; color: var(--navy); }
+  .pill small { display: block; font-size: 11.2px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+  .pill.center { text-align: center; padding: 9px 6px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .fld { margin-top: 10px; }
+  .fld label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .fld label span { font-weight: 400; color: var(--faint); }
+  .inp, textarea {
+    width: 100%; border: 1px solid var(--rule-strong); border-radius: 8px;
+    padding: 9px 11px; font: 15px/1.35 inherit; color: var(--ink); background: var(--panel);
+    outline: none;
+  }
+  .inp:focus, textarea:focus { border-color: var(--navy); background: #fff; }
+  .rm-wrap { display: flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 0 10px; }
+  .rm-wrap span { font-size: 12.5px; color: var(--faint); font-weight: 600; }
+  .rm-wrap input { border: 0; background: transparent; padding: 9px 0; width: 100%; font: 15px/1.35 inherit; color: var(--ink); outline: none; }
+
+  .cov-card {
+    margin-top: 12px; border: 1px solid var(--rule-strong); border-top: 3px solid var(--accent);
+    border-radius: 10px; padding: 13px 14px; background: #fff;
+  }
+  .cov-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .cov-head span { font-size: 11px; color: var(--faint); }
+  .shead { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 3px; }
+  .shead label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .shead output { font-size: 14.8px; font-weight: 700; color: var(--navy); }
+  input[type=range] { width: 100%; accent-color: var(--navy); height: 24px; margin: 0; }
+  .srange { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    border: 1px solid var(--rule-strong); background: var(--panel); color: var(--body);
+    border-radius: 7px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .calc-pill {
+    margin-top: 10px; background: var(--panel); border-left: 3px solid var(--navy);
+    border-radius: 6px; padding: 8px 10px; font-size: 12.5px; color: var(--ink);
+  }
+  details.faq { border: 1px solid var(--rule); border-radius: 8px; padding: 9px 11px; margin-top: 8px; background: #fff; }
+  details.faq summary { font-size: 13px; font-weight: 600; color: var(--navy); cursor: pointer; }
+  details.faq p { font-size: 12.5px; color: var(--body); margin: 6px 0 0; line-height: 1.45; }
+  details.mini { margin-top: 8px; background: var(--panel); border-radius: 7px; padding: 7px 10px; border-left: 3px solid var(--accent); }
+  details.mini summary { font-size: 12px; font-weight: 600; color: var(--navy); cursor: pointer; }
+  details.mini p { font-size: 11.8px; color: var(--body); margin: 5px 0 0; line-height: 1.4; }
+  .warn-note {
+    margin-top: 8px; padding: 7px 10px; border-radius: 7px;
+    background: #fdf6ec; border-left: 3px solid var(--accent);
+    font-size: 11.8px; color: var(--ink); line-height: 1.4;
+  }
+  .hint { font-size: 12px; color: var(--faint); margin: 6px 0 0; }
+  textarea { min-height: 70px; resize: vertical; }
+
+  .preview {
+    background: var(--navy); color: #fff; border-radius: 10px; padding: 13px 14px;
+    border-top: 3px solid var(--accent); font-size: 12.5px; line-height: 1.5; white-space: pre-line;
+  }
+  .preview-lbl { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #e2cfa8; font-weight: 700; margin-bottom: 6px; display: block; }
+
+  .sticky {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 440px; background: rgba(255,255,255,.97);
+    border-top: 1px solid var(--rule); padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .btn-wa {
+    display: block; width: 100%; border: 0; border-radius: 10px; padding: 13px;
+    background: var(--wa); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    text-align: center; text-decoration: none; transition: background .15s;
+  }
+  .btn-wa.disabled { background: #8c95a3; }
+  .btn-wa small { display: block; font-size: 11px; font-weight: 400; opacity: .92; margin-top: 2px; }
+  .wa-err { font-size: 12px; color: #b91c1c; text-align: center; margin: 0 0 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+<script>
+// === CONFIG: Put Andre's WhatsApp number here (digits only with country code, e.g. '60123456789'), or leave '' to let client pick Andre's chat ===
+const AGENT_NAME = 'Andre';
+const WHATSAPP_NUMBER = '';
+</script>
+
+<div class="shell">
+  <div class="topbar">
+    <span data-t="top">Pre-Quotation Checkup</span>
+    <button class="lang-btn" id="lang-btn" onclick="toggleLang()">中文</button>
+  </div>
+
+  <section class="hero">
+    <h1 data-t="h1">Tell me what you need</h1>
+    <p class="lead" data-t="heroLead">Takes 2 minutes. Share your rough target and budget so I can prepare an accurate quotation comparison for our meeting. Nothing is saved online.</p>
+  </section>
+
+  <!-- Step 1: Purpose -->
+  <section class="sec">
+    <span class="step-tag" data-t="s1tag">Step 1 of 4</span>
+    <h2 data-t="s1h">What are you looking to do?</h2>
+    <div class="pills c3" id="purpose-pills">
+      <button class="pill center on" data-v="New policy" data-p="new" onclick="setPurpose('new', this)"><b data-t="pNew">New policy</b><small data-t="pNewS">Starting fresh</small></button>
+      <button class="pill center" data-v="Top-up / Upgrade" data-p="topup" onclick="setPurpose('topup', this)"><b data-t="pUp">Top-up</b><small data-t="pUpS">Add more cover</small></button>
+      <button class="pill center" data-v="Review / Replacement" data-p="review" onclick="setPurpose('review', this)"><b data-t="pRep">Review</b><small data-t="pRepS">Compare / replace</small></button>
+    </div>
+
+    <!-- Adaptive Top-up card -->
+    <div class="cov-card hidden" id="card-topup">
+      <div class="cov-head"><h3 data-t="tuH">What you already have</h3><span data-t="tuOpt">Optional</span></div>
+      <div class="fld" style="margin-top:4px">
+        <label data-t="lIns">Current insurer</label>
+        <div class="chip-row">
+          <button class="chip on" data-v="HLA" onclick="setChip('tuIns', this)">HLA</button>
+          <button class="chip" data-v="Other insurer" onclick="setChip('tuIns', this)" data-t="cOtherIns">Other insurer</button>
+          <button class="chip" data-v="Not sure" onclick="setChip('tuIns', this)" data-t="cNotSure">Not sure</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-t="lHaveCov">Cover you already have</label>
+        <div class="chip-row">
+          <button class="chip on" onclick="toggleHave('Medical Card', this)" data-t="cMed">Medical Card</button>
+          <button class="chip" onclick="toggleHave('Life', this)" data-t="hLife">Life</button>
+          <button class="chip" onclick="toggleHave('Critical Illness', this)" data-t="hCI">Critical Illness</button>
+          <button class="chip" onclick="toggleHave('PA', this)">PA</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-t="lExistAmt">Rough existing Life / CI cover <span>(optional)</span></label>
+        <div class="rm-wrap"><span>RM</span><input id="f-exist" type="number" placeholder="e.g. 100000" oninput="renderPreview()"></div>
+      </div>
+    </div>
+
+    <!-- Adaptive Review card -->
+    <div class="cov-card hidden" id="card-review">
+      <div class="cov-head"><h3 data-t="rvH">About your current policy</h3><span data-t="tuOpt">Optional</span></div>
+      <div class="fld" style="margin-top:4px">
+        <label data-t="lIns">Current insurer</label>
+        <div class="chip-row">
+          <button class="chip on" data-v="HLA" onclick="setChip('rvIns', this)">HLA</button>
+          <button class="chip" data-v="AIA" onclick="setChip('rvIns', this)">AIA</button>
+          <button class="chip" data-v="Prudential" onclick="setChip('rvIns', this)">Prudential</button>
+          <button class="chip" data-v="Great Eastern" onclick="setChip('rvIns', this)">Great Eastern</button>
+          <button class="chip" data-v="Other" onclick="setChip('rvIns', this)" data-t="cOther">Other</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-t="lCurPrem">Current monthly premium</label>
+        <div class="rm-wrap"><span>RM</span><input id="f-curprem" type="number" placeholder="e.g. 350" oninput="renderPreview()"></div>
+      </div>
+      <div class="fld">
+        <label data-t="lRvWhy">Main reason for reviewing</label>
+        <div class="chip-row">
+          <button class="chip on" data-v="Check if cover is enough" onclick="setChip('rvWhy', this)" data-t="rvEnough">Check if cover is enough</button>
+          <button class="chip" data-v="Premium feels high" onclick="setChip('rvWhy', this)" data-t="rvHigh">Premium feels high</button>
+          <button class="chip" data-v="Medical card upgrade" onclick="setChip('rvWhy', this)" data-t="rvMed">Medical card upgrade</button>
+          <button class="chip" data-v="Second opinion" onclick="setChip('rvWhy', this)" data-t="rvSec">Second opinion</button>
+        </div>
+      </div>
+      <div class="warn-note" data-t="rvWarn">Important: Never cancel an existing policy before any new cover is approved and in force.</div>
+    </div>
+  </section>
+
+  <!-- Step 2: Quick Profile & Health -->
+  <section class="sec">
+    <span class="step-tag" data-t="s2tag">Step 2 of 4</span>
+    <h2 data-t="s2h">Quick details for your quote</h2>
+    <div class="grid2">
+      <div class="fld" style="margin-top:0"><label data-t="lName">Your name</label><input class="inp" id="f-name" placeholder="e.g. Alex" oninput="renderPreview()"></div>
+      <div class="fld" style="margin-top:0"><label data-t="lAge">Age (last birthday)</label><input class="inp" id="f-age" type="number" min="1" max="80" placeholder="e.g. 38" oninput="renderPreview()"></div>
+    </div>
+    <div class="grid2">
+      <div class="fld">
+        <label data-t="lGender">Gender</label>
+        <div class="chip-row">
+          <button class="chip on" data-v="Male" onclick="setChip('gender', this)" data-t="cMale">Male</button>
+          <button class="chip" data-v="Female" onclick="setChip('gender', this)" data-t="cFemale">Female</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-t="lSmoke">Smoker?</label>
+        <div class="chip-row">
+          <button class="chip on" data-v="Non-smoker" onclick="setChip('smoke', this)" data-t="cNo">No</button>
+          <button class="chip" data-v="Smoker" onclick="setChip('smoke', this)" data-t="cYes">Yes</button>
+        </div>
+      </div>
+    </div>
+    <div class="fld">
+      <label data-t="lHealth">Health status</label>
+      <div class="chip-row">
+        <button class="chip on" data-v="Healthy" onclick="setHealth('Healthy', this)" data-t="cHealthy">Healthy</button>
+        <button class="chip" data-v="Existing illness" onclick="setHealth('Existing illness', this)" data-t="cIll">Existing illness / medical history</button>
+      </div>
+    </div>
+    <div class="fld hidden" id="health-note-wrap">
+      <label data-t="lHNote">Brief health note <span>(optional — for accurate pre-check)</span></label>
+      <input class="inp" id="f-hnote" placeholder="e.g. high blood pressure, cholesterol, past surgery" oninput="renderPreview()">
+    </div>
+    <div class="grid2">
+      <div class="fld">
+        <label data-t="lSpend">Monthly household spending</label>
+        <div class="rm-wrap"><span>RM</span><input id="f-spend" type="number" placeholder="4000" oninput="renderPreview()"></div>
+      </div>
+      <div class="fld">
+        <label data-t="lBudget">Desired monthly budget</label>
+        <div class="rm-wrap"><span>RM</span><input id="f-budget" type="number" placeholder="300" oninput="renderPreview()"></div>
+      </div>
+    </div>
+    <div class="fld">
+      <label data-t="lKids">Children / dependants</label>
+      <input class="inp" id="f-kids" type="number" min="0" max="10" placeholder="0" oninput="renderPreview()">
+    </div>
+  </section>
+
+  <!-- Step 3: Coverage Types & Desired Amounts -->
+  <section class="sec">
+    <span class="step-tag" data-t="s3tag">Step 3 of 4</span>
+    <h2 id="s3-heading" data-t="s3h">What coverage do you want?</h2>
+    <p class="lead" data-t="s3l">Tap one or more. Only the options you pick will open below.</p>
+    <div class="pills c2">
+      <button class="pill on" onclick="toggleCov('prot', this)"><b data-t="cProt">Protection</b><small data-t="cProtS">Life, TPD, CI &amp; PA</small></button>
+      <button class="pill" onclick="toggleCov('med', this)"><b data-t="cMed">Medical Card</b><small data-t="cMedS">Hospital &amp; surgical bills</small></button>
+      <button class="pill" onclick="toggleCov('mlta', this)"><b data-t="cMlta">MLTA</b><small data-t="cMltaS">Home loan protection</small></button>
+      <button class="pill" onclick="toggleCov('leg', this)"><b data-t="cLeg">Legacy Plan</b><small data-t="cLegS">Estate &amp; wealth transfer</small></button>
+      <button class="pill" onclick="toggleCov('sav', this)"><b data-t="cSav">Savings / Education</b><small data-t="cSavS">Child university or lump sum</small></button>
+      <button class="pill" onclick="toggleCov('ret', this)"><b data-t="cRet">Retirement</b><small data-t="cRetS">Future monthly spending</small></button>
+    </div>
+
+    <!-- Protection Detail (Life, TPD, CI, PA separate) -->
+    <div class="cov-card" id="card-prot">
+      <div class="cov-head"><h3 data-t="cProt">Protection</h3><span>Life · TPD · CI · PA</span></div>
+
+      <div class="shead"><label data-t="lLife">Desired Life cover</label><output id="o-life">RM 200,000</output></div>
+      <input type="range" id="r-life" min="0" max="1500000" step="50000" value="200000" oninput="updSliders()">
+      <div class="srange"><span>None</span><span>RM 500k</span><span>RM 1.5M</span></div>
+
+      <div class="shead"><label data-t="lTPD">Desired TPD + OAD cover</label><output id="o-tpd">RM 200,000</output></div>
+      <input type="range" id="r-tpd" min="0" max="1500000" step="50000" value="200000" oninput="updSliders()">
+      <div class="srange"><span>None</span><span>RM 500k</span><span>RM 1.5M</span></div>
+
+      <div class="shead"><label data-t="lCI">Desired Critical Illness (CI)</label><output id="o-ci">RM 150,000</output></div>
+      <input type="range" id="r-ci" min="0" max="1000000" step="50000" value="150000" oninput="updSliders()">
+      <div class="srange"><span>None</span><span>RM 300k</span><span>RM 1M</span></div>
+
+      <div class="fld">
+        <label data-t="lCIStage">CI Stage preference</label>
+        <div class="chip-row">
+          <button class="chip on" data-v="Advanced stage (Power CI)" onclick="setChip('cistage', this)" data-t="ciAdv">Advanced stage</button>
+          <button class="chip" data-v="Early + Advanced (180 CI)" onclick="setChip('cistage', this)" data-t="ciMulti">Early + Advanced</button>
+        </div>
+      </div>
+
+      <div class="shead"><label data-t="lPA">Personal Accident (PA)</label><output id="o-pa">RM 100,000</output></div>
+      <input type="range" id="r-pa" min="0" max="500000" step="50000" value="100000" oninput="updSliders()">
+      <div class="srange"><span>None</span><span>RM 250k</span><span>RM 500k</span></div>
+    </div>
+
+    <!-- Medical Card Detail (RM 180 / RM 200, RM 2.5k / RM 5k, MediCash ILP only) -->
+    <div class="cov-card hidden" id="card-med">
+      <div class="cov-head"><h3 data-t="cMed">Medical Card</h3><span>HLA Hospital &amp; Surgical</span></div>
+      <div class="fld" style="margin-top:4px">
+        <label data-t="lRoom">Preferred room &amp; plan</label>
+        <div class="chip-row">
+          <button class="chip" data-v="RM 180/day (MediStarter · Yearly Renewable)" onclick="setRoom('180', this)">RM 180 (MediStarter)</button>
+          <button class="chip on" data-v="RM 200/day (MSIII 200 · ILP · RM 1M/yr)" onclick="setRoom('200', this)">RM 200 (MSIII ILP)</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-t="lDed">Deductible (once per rider year)</label>
+        <div class="chip-row">
+          <button class="chip on" data-v="RM 2,500 / yr" onclick="setChip('ded', this)">RM 2,500</button>
+          <button class="chip" data-v="RM 5,000 / yr" onclick="setChip('ded', this)">RM 5,000</button>
+        </div>
+        <p class="hint" data-t="dedHint">Outpatient cancer, kidney dialysis &amp; emergency evacuation are exempt from deductible.</p>
+      </div>
+      <div class="fld" id="mcash-wrap">
+        <label data-t="lMCash">Include MediCash Relief cash rider? (ILP only)</label>
+        <div class="chip-row">
+          <button class="chip on" data-v="Yes" onclick="setChip('mcash', this)" data-t="cYes">Yes</button>
+          <button class="chip" data-v="No" onclick="setChip('mcash', this)" data-t="cNo">No</button>
+        </div>
+        <details class="mini">
+          <summary data-t="mcSum">What is MediCash Relief?</summary>
+          <p data-t="mcDesc">A one-time lump-sum cash payout for 10 major medical conditions (paid once, then the rider ends). Covered to age 85: ICU stay (5+ days), 3 of 6 daily activities / unable to work, major organ open surgery, major organ failure, or surgery with 15+ days hospitalisation. Covered to age 100: cancer, heart attack, stroke, deafness, or loss of speech.</p>
+        </details>
+      </div>
+      <p class="hint hidden" id="mcash-na" data-t="mcashNA">MediCash Relief is only available on the RM 200 ILP plan (MediShield III).</p>
+    </div>
+
+    <!-- MLTA Detail -->
+    <div class="cov-card hidden" id="card-mlta">
+      <div class="cov-head"><h3 data-t="cMlta">MLTA</h3><span data-t="cMltaS">Home loan protection</span></div>
+      <div class="shead"><label data-t="lLoan">Home loan amount to cover</label><output id="o-mlta">RM 500,000</output></div>
+      <input type="range" id="r-mlta" min="150000" max="2000000" step="50000" value="500000" oninput="updSliders()">
+      <div class="srange"><span>RM 150k</span><span>RM 1M</span><span>RM 2M</span></div>
+      <div class="fld">
+        <label data-t="lLoanYrs">Loan tenure (years)</label>
+        <div class="chip-row">
+          <button class="chip" data-v="15 years" onclick="setChip('mltayrs', this)">15 yrs</button>
+          <button class="chip" data-v="20 years" onclick="setChip('mltayrs', this)">20 yrs</button>
+          <button class="chip" data-v="25 years" onclick="setChip('mltayrs', this)">25 yrs</button>
+          <button class="chip on" data-v="30 years" onclick="setChip('mltayrs', this)">30 yrs</button>
+          <button class="chip" data-v="35 years" onclick="setChip('mltayrs', this)">35 yrs</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legacy Plan Detail -->
+    <div class="cov-card hidden" id="card-leg">
+      <div class="cov-head"><h3 data-t="cLeg">Legacy Plan</h3><span data-t="cLegS">Estate &amp; wealth transfer</span></div>
+      <div class="shead"><label data-t="lLegAmt">Desired legacy sum assured</label><output id="o-leg">RM 500,000</output></div>
+      <input type="range" id="r-leg" min="250000" max="3000000" step="50000" value="500000" oninput="updSliders()">
+      <div class="srange"><span>RM 250k</span><span>RM 1.5M</span><span>RM 3M</span></div>
+      <div class="fld">
+        <label data-t="lPayTerm">Preferred payment term</label>
+        <div class="chip-row">
+          <button class="chip" data-v="6 years" onclick="setChip('legpay', this)">6 yrs</button>
+          <button class="chip on" data-v="10 years" onclick="setChip('legpay', this)">10 yrs</button>
+          <button class="chip" data-v="15 years" onclick="setChip('legpay', this)">15 yrs</button>
+          <button class="chip" data-v="20 years" onclick="setChip('legpay', this)">20 yrs</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Savings / Education Detail -->
+    <div class="cov-card hidden" id="card-sav">
+      <div class="cov-head"><h3 data-t="cSav">Savings / Education</h3><span>HLA Wealth &amp; Savings</span></div>
+      <div class="fld" style="margin-top:4px"><label data-t="lGoal">What are you saving for?</label><input class="inp" id="f-sgoal" placeholder="e.g. Child university fund" oninput="renderPreview()"></div>
+      <div class="shead"><label data-t="lSTarget">Target fund amount</label><output id="o-sav">RM 150,000</output></div>
+      <input type="range" id="r-sav" min="50000" max="1000000" step="25000" value="150000" oninput="updSliders()">
+      <div class="srange"><span>RM 50k</span><span>RM 300k</span><span>RM 1M</span></div>
+      <div class="fld">
+        <label data-t="lPayTerm">Preferred payment term</label>
+        <div class="chip-row">
+          <button class="chip" data-v="6 years" onclick="setChip('spay', this)">6 yrs</button>
+          <button class="chip on" data-v="10 years" onclick="setChip('spay', this)">10 yrs</button>
+          <button class="chip" data-v="15 years" onclick="setChip('spay', this)">15 yrs</button>
+          <button class="chip" data-v="20 years" onclick="setChip('spay', this)">20 yrs</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-t="lSHorizon">When do you need the money?</label>
+        <div class="chip-row">
+          <button class="chip" data-v="In 10 years" onclick="setChip('shor', this)">10 yrs</button>
+          <button class="chip on" data-v="In 15 years" onclick="setChip('shor', this)">15 yrs</button>
+          <button class="chip" data-v="In 20 years" onclick="setChip('shor', this)">20 yrs</button>
+          <button class="chip" data-v="In 30 years" onclick="setChip('shor', this)">30 yrs</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retirement Detail (monthly spending + surviving years!) -->
+    <div class="cov-card hidden" id="card-ret">
+      <div class="cov-head"><h3 data-t="cRet">Retirement</h3><span>Future Monthly Spending</span></div>
+      <div class="shead"><label data-t="lRSpend">Desired monthly spending in retirement (today's RM)</label><output id="o-ret">RM 5,000 / mo</output></div>
+      <input type="range" id="r-ret" min="2000" max="20000" step="500" value="5000" oninput="updSliders()">
+      <div class="srange"><span>RM 2k</span><span>RM 10k</span><span>RM 20k</span></div>
+      <div class="fld">
+        <label data-t="lRAge">Target retirement age</label>
+        <div class="chip-row">
+          <button class="chip" data-v="55" onclick="setRetAge(55, this)">Age 55</button>
+          <button class="chip on" data-v="60" onclick="setRetAge(60, this)">Age 60</button>
+          <button class="chip" data-v="65" onclick="setRetAge(65, this)">Age 65</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-t="lRYrs">Years in retirement (surviving years)</label>
+        <div class="chip-row">
+          <button class="chip" data-v="15" onclick="setRetYrs(15, this)">15 yrs</button>
+          <button class="chip on" data-v="20" onclick="setRetYrs(20, this)">20 yrs</button>
+          <button class="chip" data-v="25" onclick="setRetYrs(25, this)">25 yrs</button>
+          <button class="chip" data-v="30" onclick="setRetYrs(30, this)">30 yrs</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-t="lRTarget">Desired retirement saving target <span>(optional lump sum)</span></label>
+        <div class="rm-wrap"><span>RM</span><input id="f-rtarget" type="number" placeholder="e.g. 1000000" oninput="renderPreview()"></div>
+      </div>
+      <div class="calc-pill" id="ret-est"></div>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions (before Step 4) -->
+  <section class="sec">
+    <h2 data-t="faqH">Frequently asked questions</h2>
+    <details class="faq">
+      <summary data-t="q1">1. Will I be pressured to buy, and is my data saved online?</summary>
+      <p data-t="a1">No. This only helps Andre prepare an accurate comparison before you meet. There is no obligation to buy, and nothing you type is saved on any server.</p>
+    </details>
+    <details class="faq">
+      <summary data-t="q2">2. Why do age, gender, smoking and health matter for a quote?</summary>
+      <p data-t="a2">HLA calculates premiums from your age, gender and smoking status, and any health history affects underwriting. Sharing rough answers upfront avoids surprise price changes later.</p>
+    </details>
+    <details class="faq">
+      <summary data-t="q3">3. I already have a company medical card or policy. Should I still apply?</summary>
+      <p data-t="a3">Often yes, as a top-up. Company cover stops if you change jobs or retire, and adding personal cover while healthy protects your insurability. Never cancel an existing policy before new cover is approved.</p>
+    </details>
+    <details class="faq">
+      <summary data-t="q4">4. How does the RM 2,500 or RM 5,000 annual deductible work?</summary>
+      <p data-t="a4">You pay the deductible once per rider year, and the plan pays covered hospital bills above it. Outpatient cancer, outpatient kidney dialysis and emergency evacuation are exempt from the deductible.</p>
+    </details>
+    <details class="faq">
+      <summary data-t="q5">5. When can I claim (waiting periods), and are quotes final?</summary>
+      <p data-t="a5">Medical cards: 0 days for accidents and acute conditions (such as dengue or appendicitis), 30 days general, 120 days specified illnesses. Power CI: 30 days general, 60 days cancer and heart conditions (5-day survival). Final premiums are confirmed after HLA underwriting; the official illustration and policy contract prevail.</p>
+    </details>
+  </section>
+
+  <!-- Step 4: Notes & Live Summary -->
+  <section class="sec">
+    <span class="step-tag" data-t="s4tag">Step 4 of 4</span>
+    <h2 data-t="s4h">Existing cover or questions</h2>
+    <div class="fld" style="margin-top:8px">
+      <label data-t="lNotes">Anything else I should know? <span>(optional)</span></label>
+      <textarea id="f-notes" placeholder="e.g. Already have company medical card, or want to compare with my current policy..." oninput="renderPreview()"></textarea>
+    </div>
+
+    <div class="fld" style="margin-top:14px">
+      <div class="preview"><span class="preview-lbl" data-t="prevLbl">Summary that will be sent to Andre</span><span id="prev-txt"></span></div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <div class="wa-err hidden" id="wa-err"></div>
+  <a class="btn-wa disabled" id="wa-btn" href="#" onclick="sendWA(event)">
+    <span data-t="waBtn">Send my needs to Andre on WhatsApp</span>
+    <small data-t="waSub">Opens WhatsApp pre-filled. Nothing is stored online.</small>
+  </a>
+</div>
+
+<script>
+const S = {
+  lang: 'en',
+  purposeMode: 'new',
+  purpose: 'New policy',
+  tuIns: 'HLA',
+  tuHave: { 'Medical Card': true, 'Life': false, 'Critical Illness': false, 'PA': false },
+  rvIns: 'HLA',
+  rvWhy: 'Check if cover is enough',
+  gender: 'Male',
+  smoke: 'Non-smoker',
+  health: 'Healthy',
+  cov: { prot: true, med: false, mlta: false, leg: false, sav: false, ret: false },
+  cistage: 'Advanced stage (Power CI)',
+  roomCode: '200',
+  room: 'RM 200/day (MSIII 200 · ILP · RM 1M/yr)',
+  ded: 'RM 2,500 / yr',
+  mcash: 'Yes',
+  mltayrs: '30 years',
+  legpay: '10 years',
+  spay: '10 years',
+  shor: 'In 15 years',
+  retAge: 60,
+  retYrs: 20,
+};
+
+const T = {
+  en: {
+    top: 'Pre-Quotation Checkup', h1: 'Tell me what you need',
+    heroLead: 'Takes 2 minutes. Share your rough target and budget so I can prepare an accurate quotation comparison for our meeting. Nothing is saved online.',
+    s1tag: 'Step 1 of 4', s1h: 'What are you looking to do?',
+    pNew: 'New policy', pNewS: 'Starting fresh', pUp: 'Top-up', pUpS: 'Add more cover', pRep: 'Review', pRepS: 'Compare / replace',
+    tuH: 'What you already have', tuOpt: 'Optional', lIns: 'Current insurer', cOtherIns: 'Other insurer', cNotSure: 'Not sure',
+    lHaveCov: 'Cover you already have', hLife: 'Life', hCI: 'Critical Illness', lExistAmt: 'Rough existing Life / CI cover (optional)',
+    rvH: 'About your current policy', cOther: 'Other', lCurPrem: 'Current monthly premium', lRvWhy: 'Main reason for reviewing',
+    rvEnough: 'Check if cover is enough', rvHigh: 'Premium feels high', rvMed: 'Medical card upgrade', rvSec: 'Second opinion',
+    rvWarn: 'Important: Never cancel an existing policy before any new cover is approved and in force.',
+    s3hTopup: 'What extra cover do you want to add?', s3hReview: 'Which areas do you want compared?',
+    s2tag: 'Step 2 of 4', s2h: 'Quick details for your quote',
+    lName: 'Your name', lAge: 'Age (last birthday)', lGender: 'Gender', cMale: 'Male', cFemale: 'Female',
+    lSmoke: 'Smoker?', cNo: 'No', cYes: 'Yes', lHealth: 'Health status', cHealthy: 'Healthy', cIll: 'Existing illness / medical history',
+    lHNote: 'Brief health note (optional)', lSpend: 'Monthly household spending', lBudget: 'Desired monthly budget', lKids: 'Children / dependants',
+    s3tag: 'Step 3 of 4', s3h: 'What coverage do you want?', s3l: 'Tap one or more. Only the options you pick will open below.',
+    cProt: 'Protection', cProtS: 'Life, TPD, CI & PA', cMed: 'Medical Card', cMedS: 'Hospital & surgical bills',
+    cMlta: 'MLTA', cMltaS: 'Home loan protection', cLeg: 'Legacy Plan', cLegS: 'Estate & wealth transfer',
+    cSav: 'Savings / Education', cSavS: 'Child university or lump sum', cRet: 'Retirement', cRetS: 'Future monthly spending',
+    lLife: 'Desired Life cover', lTPD: 'Desired TPD + OAD cover', lCI: 'Desired Critical Illness (CI)',
+    lCIStage: 'CI Stage preference', ciAdv: 'Advanced stage', ciMulti: 'Early + Advanced', lPA: 'Personal Accident (PA)',
+    lRoom: 'Preferred room & plan', lDed: 'Deductible (once per rider year)',
+    dedHint: 'Outpatient cancer, kidney dialysis & emergency evacuation are exempt from deductible.',
+    lMCash: 'Include MediCash Relief cash rider? (ILP only)',
+    mcSum: 'What is MediCash Relief?',
+    mcDesc: 'A one-time lump-sum cash payout for 10 major medical conditions (paid once, then the rider ends). Covered to age 85: ICU stay (5+ days), 3 of 6 daily activities / unable to work, major organ open surgery, major organ failure, or surgery with 15+ days hospitalisation. Covered to age 100: cancer, heart attack, stroke, deafness, or loss of speech.',
+    mcashNA: 'MediCash Relief is only available on the RM 200 ILP plan (MediShield III).',
+    lLoan: 'Home loan amount to cover', lLoanYrs: 'Loan tenure (years)',
+    lLegAmt: 'Desired legacy sum assured', lPayTerm: 'Preferred payment term',
+    lGoal: 'What are you saving for?', lSTarget: 'Target fund amount', lSHorizon: 'When do you need the money?',
+    lRSpend: "Desired monthly spending in retirement (today's RM)", lRAge: 'Target retirement age', lRYrs: 'Years in retirement (surviving years)',
+    lRTarget: 'Desired retirement saving target (optional)',
+    s4tag: 'Step 4 of 4', s4h: 'Existing cover or questions', lNotes: 'Anything else I should know?',
+    prevLbl: 'Summary that will be sent to ' + AGENT_NAME,
+    faqH: 'Frequently asked questions',
+    q1: '1. Will I be pressured to buy, and is my data saved online?',
+    a1: 'No. This only helps Andre prepare an accurate comparison before you meet. There is no obligation to buy, and nothing you type is saved on any server.',
+    q2: '2. Why do age, gender, smoking and health matter for a quote?',
+    a2: 'HLA calculates premiums from your age, gender and smoking status, and any health history affects underwriting. Sharing rough answers upfront avoids surprise price changes later.',
+    q3: '3. I already have a company medical card or policy. Should I still apply?',
+    a3: 'Often yes, as a top-up. Company cover stops if you change jobs or retire, and adding personal cover while healthy protects your insurability. Never cancel an existing policy before new cover is approved.',
+    q4: '4. How does the RM 2,500 or RM 5,000 annual deductible work?',
+    a4: 'You pay the deductible once per rider year, and the plan pays covered hospital bills above it. Outpatient cancer, outpatient kidney dialysis and emergency evacuation are exempt from the deductible.',
+    q5: '5. When can I claim (waiting periods), and are quotes final?',
+    a5: 'Medical cards: 0 days for accidents and acute conditions (such as dengue or appendicitis), 30 days general, 120 days specified illnesses. Power CI: 30 days general, 60 days cancer and heart conditions (5-day survival). Final premiums are confirmed after HLA underwriting; the official illustration and policy contract prevail.',
+    waBtn: 'Send my needs to ' + AGENT_NAME + ' on WhatsApp', waSub: 'Opens WhatsApp pre-filled. Nothing is stored online.',
+  },
+  zh: {
+    top: '报价前需求了解', h1: '告诉我您需要什么保障',
+    heroLead: '只需 2 分钟。写下您大概的目标与预算，方便我为您准备准确的方案对比。所有资料仅留在您手机上，不会上传。',
+    s1tag: '第 1 步（共 4 步）', s1h: '您这次想规划什么？',
+    pNew: '新保单', pNewS: '首次投保', pUp: '加保 / 升级', pUpS: '提高现有保额', pRep: '检视 / 更换', pRepS: '对比现有保单',
+    tuH: '您目前已有的保障', tuOpt: '选填', lIns: '目前投保公司', cOtherIns: '其他保险公司', cNotSure: '不确定',
+    lHaveCov: '目前已有项目', hLife: '人寿', hCI: '重大疾病', lExistAmt: '现有大约人寿 / 重疾保额（选填）',
+    rvH: '关于您想检视的现有保单', cOther: '其他', lCurPrem: '目前每月保费', lRvWhy: '主要检视原因',
+    rvEnough: '确认保额是否足够', rvHigh: '保费偏高', rvMed: '医药卡升级', rvSec: '听听第二意见',
+    rvWarn: '重要提醒：在新保单正式获批生效之前，切勿取消现有保单。',
+    s3hTopup: '您想额外加保哪些项目？', s3hReview: '您希望对比哪些保障？',
+    s2tag: '第 2 步（共 4 步）', s2h: '报价所需基本资料',
+    lName: '您的称呼', lAge: '年龄（足岁）', lGender: '性别', cMale: '男', cFemale: '女',
+    lSmoke: '是否抽烟？', cNo: '否', cYes: '是', lHealth: '健康状况', cHealthy: '健康', cIll: '有既有病史 / 慢性病',
+    lHNote: '简短健康备注（选填）', lSpend: '每月家庭开销', lBudget: '期望每月保费预算', lKids: '孩子 / 受抚养人数',
+    s3tag: '第 3 步（共 4 步）', s3h: '您想了解哪种保障？', s3l: '可多选，下方只会展开您选择的项目。',
+    cProt: '人寿与重疾保障', cProtS: '人寿、残疾、重疾与意外', cMed: '医药卡', cMedS: '住院与手术费用',
+    cMlta: 'MLTA 房贷保障', cMltaS: '保障房屋贷款', cLeg: '传承规划', cLegS: '资产与家族传承',
+    cSav: '储蓄 / 教育基金', cSavS: '孩子升学或长期储备', cRet: '退休规划', cRetS: '未来每月退休开销',
+    lLife: '期望人寿保额', lTPD: '期望残疾（TPD + OAD）保额', lCI: '期望重大疾病（CI）保额',
+    lCIStage: '重疾保障类型', ciAdv: '晚期重疾', ciMulti: '早期 + 晚期重疾', lPA: '个人意外险（PA）',
+    lRoom: '期望住院病房与方案', lDed: '每年自付额（Deductible）',
+    dedHint: '门诊癌症治疗、洗肾及紧急医疗撤离均豁免自付额。',
+    lMCash: '是否附加 MediCash Relief？（仅限 ILP）',
+    mcSum: '什么是 MediCash Relief？',
+    mcDesc: '涵盖 10 项重大医疗状况的一次性现金赔付（赔付一次后附加险即终止）。保障至 85 岁：入住 ICU 连续 5 天、无法自理 6 项日常活动之 3 项或无法工作、主要器官开刀手术、主要器官衰竭、全麻手术住院 15 天以上；保障至 100 岁：癌症、心脏病发作、中风、失聪、失声。',
+    mcashNA: 'MediCash Relief 仅适用于 RM 200 投资联结医药卡（MediShield III）。',
+    lLoan: '需保障的房贷金额', lLoanYrs: '贷款年限',
+    lLegAmt: '期望传承保额', lPayTerm: '期望供款年期',
+    lGoal: '储蓄目标', lSTarget: '目标储备金额', lSHorizon: '预计几时动用？',
+    lRSpend: '期望退休后每月开销（今日币值）', lRAge: '目标退休年龄', lRYrs: '退休生活年数（存活年数）',
+    lRTarget: '期望退休储蓄目标（选填总额）',
+    s4tag: '第 4 步（共 4 步）', s4h: '现有保单或疑问', lNotes: '还有什么想告诉我的吗？',
+    prevLbl: '将发送给 ' + AGENT_NAME + ' 的需求摘要',
+    faqH: '常见问题（Q&A）',
+    q1: '1. 发给您之后会有推销压力吗？资料会存在网上吗？',
+    a1: '不会。这只是帮助 Andre 在见面前为您准备准确的方案对比，没有任何购买义务；您填写的资料也完全不会保存在任何服务器上。',
+    q2: '2. 为什么要填写年龄、性别、抽烟与健康状况？',
+    a2: 'HLA 保费取决于年龄、性别与抽烟状况，既有病史也会影响核保。提前提供大概资料，可避免后续报价出现意外落差。',
+    q3: '3. 我已经有公司医药卡或旧保单，还需要再买吗？',
+    a3: '通常建议适当加保。公司保障会在换工作或退休时终止，趁健康时锁定个人保障更安心。切记：在新保单获批生效前，不要取消现有保单。',
+    q4: '4. RM 2,500 或 RM 5,000 每年自付额（Deductible）怎么算？',
+    a4: '每个保单年只需自付一次，超出部分由医药卡承担。门诊癌症治疗、洗肾及紧急医疗撤离均豁免自付额。',
+    q5: '5. 多久可以索赔（等待期）？报价是最终价格吗？',
+    a5: '医药卡：意外与指定急性病（如骨痛热症、盲肠炎）0 天，一般疾病 30 天，特定疾病 120 天。Power CI 重疾：一般 30 天，癌症及心脏相关 60 天（含 5 天存活期）。最终保费须经 HLA 核保确认，以正式报价单与保单合约为准。',
+    waBtn: '通过 WhatsApp 发给 ' + AGENT_NAME, waSub: '自动填好内容打开 WhatsApp，资料不存云端。',
+  }
+};
+
+const rm = n => 'RM ' + Math.round(n).toLocaleString('en-US');
+
+function toggleLang() {
+  S.lang = S.lang === 'en' ? 'zh' : 'en';
+  document.getElementById('lang-btn').textContent = S.lang === 'en' ? '中文' : 'EN';
+  const dict = T[S.lang];
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const k = el.getAttribute('data-t');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  const h3 = document.getElementById('s3-heading');
+  h3.textContent = S.purposeMode === 'topup' ? dict.s3hTopup : S.purposeMode === 'review' ? dict.s3hReview : dict.s3h;
+  updSliders();
+}
+
+function setPurpose(mode, btn) {
+  S.purposeMode = mode;
+  S.purpose = btn.dataset.v;
+  btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('card-topup').classList.toggle('hidden', mode !== 'topup');
+  document.getElementById('card-review').classList.toggle('hidden', mode !== 'review');
+  const h3 = document.getElementById('s3-heading');
+  const dict = T[S.lang];
+  h3.textContent = mode === 'topup' ? dict.s3hTopup : mode === 'review' ? dict.s3hReview : dict.s3h;
+  renderPreview();
+}
+
+function toggleHave(label, btn) {
+  S.tuHave[label] = !S.tuHave[label];
+  btn.classList.toggle('on', S.tuHave[label]);
+  renderPreview();
+}
+
+function setChip(key, btn) {
+  S[key] = btn.dataset.v;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderPreview();
+}
+
+function setHealth(val, btn) {
+  S.health = val;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('health-note-wrap').classList.toggle('hidden', val !== 'Existing illness');
+  renderPreview();
+}
+
+function setRoom(code, btn) {
+  S.roomCode = code;
+  S.room = btn.dataset.v;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const isILP = code === '200';
+  document.getElementById('mcash-wrap').classList.toggle('hidden', !isILP);
+  document.getElementById('mcash-na').classList.toggle('hidden', isILP);
+  renderPreview();
+}
+
+function setRetAge(age, btn) {
+  S.retAge = age;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  updSliders();
+}
+
+function setRetYrs(yrs, btn) {
+  S.retYrs = yrs;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  updSliders();
+}
+
+function toggleCov(key, btn) {
+  S.cov[key] = !S.cov[key];
+  btn.classList.toggle('on', S.cov[key]);
+  document.getElementById('card-' + key).classList.toggle('hidden', !S.cov[key]);
+  renderPreview();
+}
+
+function updSliders() {
+  const life = +document.getElementById('r-life').value;
+  const tpd = +document.getElementById('r-tpd').value;
+  const ci = +document.getElementById('r-ci').value;
+  const pa = +document.getElementById('r-pa').value;
+  const mlta = +document.getElementById('r-mlta').value;
+  const leg = +document.getElementById('r-leg').value;
+  const sav = +document.getElementById('r-sav').value;
+  const ret = +document.getElementById('r-ret').value;
+
+  const noneTxt = S.lang === 'zh' ? '不需要' : 'None';
+  const moUnit = S.lang === 'zh' ? ' / 月' : ' / mo';
+  document.getElementById('o-life').textContent = life ? rm(life) : noneTxt;
+  document.getElementById('o-tpd').textContent = tpd ? rm(tpd) : noneTxt;
+  document.getElementById('o-ci').textContent = ci ? rm(ci) : noneTxt;
+  document.getElementById('o-pa').textContent = pa ? rm(pa) : noneTxt;
+  document.getElementById('o-mlta').textContent = rm(mlta);
+  document.getElementById('o-leg').textContent = rm(leg);
+  document.getElementById('o-sav').textContent = rm(sav);
+  document.getElementById('o-ret').textContent = rm(ret) + moUnit;
+
+  const retTotal = ret * 12 * S.retYrs;
+  const endAge = S.retAge + S.retYrs;
+  document.getElementById('ret-est').textContent = S.lang === 'zh'
+    ? `按今日币值估算：${rm(ret)}/月 × ${S.retYrs} 年（${S.retAge}–${endAge} 岁）= ${rm(retTotal)}（未计通胀）`
+    : `Today's RM total: ${rm(ret)}/mo × ${S.retYrs} yrs (age ${S.retAge}–${endAge}) = ${rm(retTotal)} before inflation`;
+
+  renderPreview();
+}
+
+function buildMessage() {
+  const name = document.getElementById('f-name').value.trim() || '(not entered)';
+  const age = document.getElementById('f-age').value.trim() || '(not entered)';
+  const spend = document.getElementById('f-spend').value.trim();
+  const budget = document.getElementById('f-budget').value.trim();
+  const kids = document.getElementById('f-kids').value.trim();
+  const hnote = document.getElementById('f-hnote').value.trim();
+  const notes = document.getElementById('f-notes').value.trim();
+
+  const healthStr = S.health === 'Existing illness'
+    ? `Existing illness${hnote ? ' (' + hnote + ')' : ''}`
+    : 'Healthy';
+
+  const out = [
+    `*Pre-Quotation Needs Brief for ${AGENT_NAME}*`,
+    `--------------------------------`,
+    `*Purpose:* ${S.purpose}`,
+  ];
+  if (S.purposeMode === 'topup') {
+    const have = Object.keys(S.tuHave).filter(k => S.tuHave[k]);
+    const exist = document.getElementById('f-exist').value.trim();
+    out.push(`*Existing cover:* ${S.tuIns}${have.length ? ' (' + have.join(', ') + ')' : ''}${exist ? ' | ~' + rm(+exist) : ''}`);
+  } else if (S.purposeMode === 'review') {
+    const cp = document.getElementById('f-curprem').value.trim();
+    out.push(`*Current policy:* ${S.rvIns}${cp ? ' | ' + rm(+cp) + '/mo' : ''} | Reason: ${S.rvWhy}`);
+  }
+  out.push(
+    `*Client:* ${name} | Age ${age} | ${S.gender} | ${S.smoke}`,
+    `*Health:* ${healthStr}`,
+    `*Dependants:* ${kids || '0'}`,
+    `*Monthly spending:* ${spend ? rm(+spend) + '/mo' : 'Not entered'}`,
+    `*Desired budget:* ${budget ? rm(+budget) + '/mo' : 'Open / please advise'}`,
+  );
+
+  let sec = 0;
+  if (S.cov.prot) {
+    sec++;
+    const life = +document.getElementById('r-life').value;
+    const tpd = +document.getElementById('r-tpd').value;
+    const ci = +document.getElementById('r-ci').value;
+    const pa = +document.getElementById('r-pa').value;
+    out.push(`\n*${sec}. Protection*`);
+    if (life) out.push(`- Life: ${rm(life)}`);
+    if (tpd) out.push(`- TPD + OAD: ${rm(tpd)}`);
+    if (ci) out.push(`- Critical Illness: ${rm(ci)} (${S.cistage})`);
+    if (pa) out.push(`- Personal Accident (PA): ${rm(pa)}`);
+    if (!life && !tpd && !ci && !pa) out.push(`- Please advise cover amounts`);
+  }
+  if (S.cov.med) {
+    sec++;
+    out.push(`\n*${sec}. Medical Card*`);
+    out.push(`- Room & Plan: ${S.room}`);
+    out.push(`- Deductible: ${S.ded}`);
+    if (S.roomCode === '200') out.push(`- MediCash Relief: ${S.mcash}`);
+    else out.push(`- MediCash Relief: N/A (ILP only)`);
+  }
+  if (S.cov.mlta) {
+    sec++;
+    const mlta = +document.getElementById('r-mlta').value;
+    out.push(`\n*${sec}. MLTA (Home Loan)*`);
+    out.push(`- Loan amount: ${rm(mlta)} | Tenure: ${S.mltayrs}`);
+  }
+  if (S.cov.leg) {
+    sec++;
+    const leg = +document.getElementById('r-leg').value;
+    out.push(`\n*${sec}. Legacy Plan*`);
+    out.push(`- Sum assured: ${rm(leg)} | Pay term: ${S.legpay}`);
+  }
+  if (S.cov.sav) {
+    sec++;
+    const goal = document.getElementById('f-sgoal').value.trim() || 'Savings / Education';
+    const sav = +document.getElementById('r-sav').value;
+    out.push(`\n*${sec}. Savings / Education*`);
+    out.push(`- Goal: ${goal} | Target: ${rm(sav)}`);
+    out.push(`- Pay term: ${S.spay} | Needed: ${S.shor}`);
+  }
+  if (S.cov.ret) {
+    sec++;
+    const ret = +document.getElementById('r-ret').value;
+    const rtarget = document.getElementById('f-rtarget').value.trim();
+    const retTotal = ret * 12 * S.retYrs;
+    out.push(`\n*${sec}. Retirement*`);
+    out.push(`- Desired spending: ${rm(ret)}/mo (today's RM)`);
+    out.push(`- Retire at: Age ${S.retAge} | Surviving years: ${S.retYrs} yrs (to age ${S.retAge + S.retYrs})`);
+    out.push(`- Today's RM total: ${rm(retTotal)} (before inflation)`);
+    if (rtarget) out.push(`- Desired saving target: ${rm(+rtarget)}`);
+  }
+  if (notes) out.push(`\n*Notes / Questions:*\n${notes}`);
+  return out.join('\n');
+}
+
+function checkReady() {
+  const name = document.getElementById('f-name').value.trim();
+  const age = +document.getElementById('f-age').value;
+  const anyCov = Object.values(S.cov).some(Boolean);
+  const ok = Boolean(name && age >= 1 && age <= 80 && anyCov);
+  const btn = document.getElementById('wa-btn');
+  if (btn) btn.classList.toggle('disabled', !ok);
+  if (ok) document.getElementById('wa-err').classList.add('hidden');
+  return { ok, name, age, anyCov };
+}
+
+function renderPreview() {
+  document.getElementById('prev-txt').textContent = buildMessage();
+  checkReady();
+}
+
+function sendWA(e) {
+  e.preventDefault();
+  const r = checkReady();
+  if (!r.ok) {
+    const err = document.getElementById('wa-err');
+    err.textContent = S.lang === 'zh'
+      ? '请先填写您的称呼、年龄，并至少选择一项保障。'
+      : 'Please enter your name, age, and select at least one coverage type first.';
+    err.classList.remove('hidden');
+    const target = !r.name ? document.getElementById('f-name') : !(r.age >= 1 && r.age <= 80) ? document.getElementById('f-age') : document.getElementById('s3-heading');
+    if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (target.focus) target.focus(); }
+    return;
+  }
+  const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=` : 'https://wa.me/?text=';
+  window.open(base + encodeURIComponent(buildMessage()), '_blank');
+}
+
+const initP = new URLSearchParams(location.search).get('purpose');
+if (initP === 'topup' || initP === 'review') {
+  const b = document.querySelector(`#purpose-pills .pill[data-p="${initP}"]`);
+  if (b) setPurpose(initP, b);
+}
+updSliders();
+</script>
+</body>
+</html>
