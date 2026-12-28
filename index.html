@@ -220,7 +220,11 @@ const WHATSAPP_NUMBER = '';
     <h2 data-t="s2h">Quick details for your quote</h2>
     <div class="grid2">
       <div class="fld" style="margin-top:0"><label data-t="lName">Your name</label><input class="inp" id="f-name" data-ph="phName" placeholder="e.g. Alex" oninput="renderPreview()"></div>
-      <div class="fld" style="margin-top:0"><label data-t="lAge">Age (last birthday)</label><input class="inp" id="f-age" type="number" inputmode="numeric" min="1" max="80" data-ph="phAge" placeholder="e.g. 38" oninput="renderPreview()"></div>
+      <div class="fld" style="margin-top:0"><label data-t="lDob">Date of birth</label><input class="inp" id="f-dob" type="date" oninput="renderPreview()"></div>
+    </div>
+    <div class="fld">
+      <label data-t="lOcc">Occupation</label>
+      <input class="inp" id="f-occ" data-ph="phOcc" placeholder="e.g. Accountant, Engineer, Business owner" oninput="renderPreview()">
     </div>
     <div class="grid2">
       <div class="fld">
@@ -533,7 +537,7 @@ const T = {
     rvWarn: 'Important: Never cancel an existing policy before any new cover is approved and in force.',
     s3hTopup: 'What extra cover do you want to add?', s3hReview: 'Which areas do you want compared?',
     s2tag: 'Step 2 of 4', s2h: 'Quick details for your quote',
-    lName: 'Your name', lAge: 'Age (last birthday)', lGender: 'Gender', cMale: 'Male', cFemale: 'Female',
+    lName: 'Your name', lDob: 'Date of birth', lOcc: 'Occupation', lGender: 'Gender', cMale: 'Male', cFemale: 'Female',
     lSmoke: 'Smoker?', cNo: 'No', cYes: 'Yes', lHealth: 'Health status', cHealthy: 'Healthy', cIll: 'Existing illness / medical history',
     lHNote: 'Brief health note (optional)', lSpend: 'Monthly household spending', lBudget: 'Desired monthly budget', lKids: 'Children / dependants',
     s3tag: 'Step 3 of 4', s3h: 'What coverage do you want?', s3l: 'Tap one or more. Only the options you pick will open below.',
@@ -557,7 +561,7 @@ const T = {
     lRTarget: 'Desired retirement saving target (optional)',
     s4tag: 'Step 4 of 4', s4h: 'Existing cover or questions', lNotes: 'Anything else I should know? (optional)',
     prevLbl: 'Summary that will be sent to ' + AGENT_NAME, copyBtn: 'Copy',
-    phName: 'e.g. Alex', phAge: 'e.g. 38', phExist: 'e.g. 100000', phCurPrem: 'e.g. 350',
+    phName: 'e.g. Alex', phOcc: 'e.g. Accountant, Engineer, Business owner', phExist: 'e.g. 100000', phCurPrem: 'e.g. 350',
     phHNote: 'e.g. high blood pressure, cholesterol, past surgery', phGoal: 'e.g. Child university fund',
     phRTarget: 'e.g. 1000000', phNotes: 'e.g. Already have company medical card, or want to compare with my current policy...',
     faqH: 'Frequently asked questions',
@@ -585,7 +589,7 @@ const T = {
     rvWarn: '重要提醒：在新保单正式获批生效之前，切勿取消现有保单。',
     s3hTopup: '您想额外加保哪些项目？', s3hReview: '您希望对比哪些保障？',
     s2tag: '第 2 步（共 4 步）', s2h: '报价所需基本资料',
-    lName: '您的称呼', lAge: '年龄（足岁）', lGender: '性别', cMale: '男', cFemale: '女',
+    lName: '您的称呼', lDob: '出生日期（DOB）', lOcc: '职业', lGender: '性别', cMale: '男', cFemale: '女',
     lSmoke: '是否抽烟？', cNo: '否', cYes: '是', lHealth: '健康状况', cHealthy: '健康', cIll: '有既有病史 / 慢性病',
     lHNote: '简短健康备注（选填）', lSpend: '每月家庭开销', lBudget: '期望每月保费预算', lKids: '孩子 / 受抚养人数',
     s3tag: '第 3 步（共 4 步）', s3h: '您想了解哪种保障？', s3l: '可多选，下方只会展开您选择的项目。',
@@ -609,7 +613,7 @@ const T = {
     lRTarget: '期望退休储蓄目标（选填总额）',
     s4tag: '第 4 步（共 4 步）', s4h: '现有保单或疑问', lNotes: '还有什么想告诉我的吗？（选填）',
     prevLbl: '将发送给 ' + AGENT_NAME + ' 的需求摘要', copyBtn: '复制',
-    phName: '例如：陈先生', phAge: '例如：38', phExist: '例如：100000', phCurPrem: '例如：350',
+    phName: '例如：陈先生', phOcc: '例如：会计师、工程师、自雇人士', phExist: '例如：100000', phCurPrem: '例如：350',
     phHNote: '例如：高血压、胆固醇、曾动过手术', phGoal: '例如：孩子大学基金',
     phRTarget: '例如：1000000', phNotes: '例如：已有公司医药卡，或想对比现有保单...',
     faqH: '常见问题（Q&A）',
@@ -760,10 +764,23 @@ function updSliders() {
   renderPreview();
 }
 
+function calcAgeFromDob(dobStr) {
+  if (!dobStr) return null;
+  const parts = dobStr.split('-').map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return null;
+  const now = new Date();
+  let age = now.getFullYear() - parts[0];
+  const m = (now.getMonth() + 1) - parts[1];
+  if (m < 0 || (m === 0 && now.getDate() < parts[2])) age--;
+  return age >= 0 && age <= 90 ? age : null;
+}
+
 function buildMessage() {
   const posNum = id => { const v = +document.getElementById(id).value; return v > 0 ? Math.round(v) : 0; };
   const name = document.getElementById('f-name').value.trim() || '(not entered)';
-  const age = posNum('f-age') || '(not entered)';
+  const dob = document.getElementById('f-dob').value;
+  const age = calcAgeFromDob(dob);
+  const occ = document.getElementById('f-occ').value.trim();
   const spend = posNum('f-spend');
   const budget = posNum('f-budget');
   const kids = posNum('f-kids');
@@ -773,6 +790,7 @@ function buildMessage() {
   const healthStr = S.health === 'Existing illness'
     ? `Existing illness${hnote ? ' (' + hnote + ')' : ''}`
     : 'Healthy';
+  const dobStr = dob && age != null ? `${dob} (Age ${age} ALB)` : '(not entered)';
 
   const out = [
     `*Pre-Quotation Needs Brief for ${AGENT_NAME}*`,
@@ -788,7 +806,9 @@ function buildMessage() {
     out.push(`*Current policy:* ${S.rvIns}${cp ? ' | ' + rm(cp) + '/mo' : ''} | Reason: ${S.rvWhy}`);
   }
   out.push(
-    `*Client:* ${name} | Age ${age} | ${S.gender} | ${S.smoke}`,
+    `*Client:* ${name} | ${S.gender} | ${S.smoke}`,
+    `*DOB:* ${dobStr}`,
+    `*Occupation:* ${occ || '(not entered)'}`,
     `*Health:* ${healthStr}`,
     `*Dependants:* ${kids}`,
     `*Monthly spending:* ${spend ? rm(spend) + '/mo' : 'Not entered'}`,
@@ -858,9 +878,10 @@ function buildMessage() {
 
 function checkReady() {
   const name = document.getElementById('f-name').value.trim();
-  const age = +document.getElementById('f-age').value;
+  const dob = document.getElementById('f-dob').value;
+  const age = calcAgeFromDob(dob);
   const anyCov = Object.values(S.cov).some(Boolean);
-  const ok = Boolean(name && age >= 1 && age <= 80 && anyCov);
+  const ok = Boolean(name && age != null && anyCov);
   const btn = document.getElementById('wa-btn');
   if (btn) btn.classList.toggle('disabled', !ok);
   if (ok) document.getElementById('wa-err').classList.add('hidden');
@@ -891,10 +912,10 @@ function sendWA(e) {
   if (!r.ok) {
     const err = document.getElementById('wa-err');
     err.textContent = S.lang === 'zh'
-      ? '请先填写您的称呼、年龄，并至少选择一项保障。'
-      : 'Please enter your name, age, and select at least one coverage type first.';
+      ? '请先填写您的称呼、出生日期，并至少选择一项保障。'
+      : 'Please enter your name, date of birth, and select at least one coverage type first.';
     err.classList.remove('hidden');
-    const target = !r.name ? document.getElementById('f-name') : !(r.age >= 1 && r.age <= 80) ? document.getElementById('f-age') : document.getElementById('s3-heading');
+    const target = !r.name ? document.getElementById('f-name') : r.age == null ? document.getElementById('f-dob') : document.getElementById('s3-heading');
     if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (target.focus) target.focus(); }
     return;
   }
