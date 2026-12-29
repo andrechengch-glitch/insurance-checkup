@@ -6,139 +6,263 @@
 <title>Insurance Needs Checkup — Prepared by Andre</title>
 <style>
   :root {
-    --ink: #141923; --body: #333945; --muted: #525866; --faint: #757b88;
-    --rule: #e6e2da; --rule-strong: #cfc8bc; --panel: #f7f5f0;
-    --navy: #162a45; --navy-tint: #eef2f6; --accent: #a6844e; --wa: #16a34a;
+    --ink: #141923; --body: #2c323e; --muted: #4c5361; --faint: #5b6270;
+    --rule: #e6e2da; --rule-strong: #c8c0b3; --panel: #f7f5f0; --panel-hover: #efeae0;
+    --navy: #162a45; --navy-hover: #1f395c; --navy-tint: #eef2f6;
+    --accent: #a6844e; --accent-ink: #846534;
+    --wa: #15803d; --wa-hover: #166534; --wa-disabled: #5e6775;
+    --danger: #b91c1c;
+    --z-sticky: 40;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; background: #e9e6df; color: var(--body); overflow-x: hidden;
-    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
   }
-  .shell { max-width: 440px; width: 100%; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 98px; overflow-x: hidden; }
+  .shell {
+    max-width: 440px; width: 100%; margin: 0 auto; background: #fff;
+    min-height: 100vh; padding-bottom: 124px; overflow-x: hidden;
+  }
   .topbar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 11px 18px; border-bottom: 1px solid var(--rule);
-    font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 10px 18px; border-bottom: 1px solid var(--rule);
+    font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
   }
   .lang-btn {
     border: 1px solid var(--rule-strong); background: var(--panel); color: var(--navy);
-    border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    border-radius: 7px; padding: 6px 12px; min-height: 36px; min-width: 48px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
   }
-  .hero { padding: 20px 18px 16px; border-bottom: 6px solid var(--panel); }
-  h1, h2, h3 { font-family: ui-serif, "New York", Georgia, serif; color: var(--navy); margin: 0; line-height: 1.2; }
-  h1 { font-size: 24px; margin-bottom: 6px; }
-  h2 { font-size: 17.5px; margin-bottom: 4px; }
-  h3 { font-size: 14.5px; margin-bottom: 8px; }
-  .lead { font-size: 13.8px; color: var(--muted); margin: 0; }
-  .sec { padding: 18px; border-bottom: 6px solid var(--panel); }
+  .hero { padding: 20px 18px 18px; border-bottom: 6px solid var(--panel); }
+  h1, h2, h3 { font-family: ui-serif, "New York", Georgia, serif; color: var(--navy); margin: 0; line-height: 1.25; }
+  h1 { font-size: 25px; margin-bottom: 8px; letter-spacing: -.01em; }
+  h2 { font-size: 18px; margin-bottom: 4px; }
+  h3 { font-size: 15px; margin-bottom: 6px; }
+  .lead { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
+  .trust-badge {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+    padding: 5px 10px; border-radius: 999px; background: var(--navy-tint);
+    color: var(--navy); font-size: 12px; font-weight: 600;
+  }
+  .trust-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .sec { padding: 20px 18px; border-bottom: 6px solid var(--panel); }
+  .sec:last-of-type { border-bottom: 0; }
   .step-tag {
-    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em;
-    color: var(--accent); text-transform: uppercase; margin-bottom: 4px;
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    color: var(--accent-ink); text-transform: uppercase; margin-bottom: 4px;
   }
   .hidden { display: none !important; }
 
-  .pills { display: grid; gap: 8px; margin-top: 10px; }
+  /* Focus states (keyboard accessibility) */
+  button:focus-visible, a:focus-visible, summary:focus-visible, input[type=range]:focus-visible {
+    outline: 2px solid var(--navy); outline-offset: 2px;
+  }
+
+  .pills { display: grid; gap: 8px; margin-top: 12px; }
   .pills.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pills.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pill {
-    border: 1.5px solid var(--rule); border-radius: 10px; padding: 9px 10px; min-width: 0;
+    position: relative;
+    border: 1.5px solid var(--rule); border-radius: 10px; padding: 11px 12px; min-width: 0; min-height: 54px;
     background: #fff; text-align: left; cursor: pointer; font: inherit; color: var(--ink);
-    transition: border-color .12s, background .12s;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
   }
   .pill.on { border-color: var(--accent); background: var(--panel); box-shadow: inset 0 0 0 1px var(--accent); }
-  .pill b { display: block; font-size: 13.8px; color: var(--navy); }
-  .pill small { display: block; font-size: 11.2px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
-  .pill.center { text-align: center; padding: 9px 6px; }
+  .pills.c2 .pill { padding-right: 28px; }
+  .pills.c2 .pill::after {
+    content: ""; position: absolute; top: 10px; right: 10px; width: 16px; height: 16px;
+    border-radius: 999px; border: 1.5px solid var(--rule-strong); background: #fff;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .pills.c2 .pill.on::after {
+    border-color: var(--navy); background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5'/%3E%3C/svg%3E") center/11px 11px no-repeat;
+  }
+  .pill b { display: block; font-size: 13.8px; color: var(--navy); line-height: 1.3; }
+  .pill small { display: block; font-size: 11.8px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+  .pill.center { text-align: center; padding: 10px 6px; }
 
-  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; align-items: end; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; align-items: end; }
   .grid2 > * { min-width: 0; }
-  .fld { margin-top: 10px; min-width: 0; }
-  .fld label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; line-height: 1.3; }
+  .grid2 .fld { margin-top: 0; }
+  .fld { margin-top: 12px; min-width: 0; }
+  .cov-card > .fld:first-of-type { margin-top: 6px; }
+  .fld label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; line-height: 1.35; }
   .fld label span { font-weight: 400; color: var(--faint); }
+  .fld label span.req { color: var(--danger); font-weight: 700; margin-left: 2px; }
   .inp, textarea {
     width: 100%; max-width: 100%; min-width: 0; display: block;
     border: 1px solid var(--rule-strong); border-radius: 8px;
-    padding: 0 11px; font: 16px/1.35 inherit; color: var(--ink); background: var(--panel);
+    padding: 0 12px; font: 16px/1.35 inherit; color: var(--ink); background: var(--panel);
     outline: none; -webkit-appearance: none; appearance: none;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
   }
-  .inp { height: 42px; line-height: 40px; }
+  .inp { height: 44px; line-height: 42px; }
   input[type="date"].inp {
     display: flex; align-items: center; text-align: left;
-    padding: 0 10px; min-height: 42px; max-height: 42px;
+    padding: 0 10px; min-height: 44px; max-height: 44px; overflow: hidden;
   }
-  textarea { padding: 9px 11px; }
-  .inp:focus, textarea:focus { border-color: var(--navy); background: #fff; }
+  textarea { padding: 10px 12px; min-height: 76px; resize: vertical; }
+  .inp:focus, textarea:focus {
+    border-color: var(--navy); background: #fff;
+    box-shadow: 0 0 0 3px rgba(22, 42, 69, .12);
+  }
   .rm-wrap {
-    display: flex; align-items: center; gap: 6px; height: 42px; width: 100%; min-width: 0;
-    background: var(--panel); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 0 10px;
+    display: flex; align-items: center; gap: 6px; height: 44px; width: 100%; min-width: 0;
+    background: var(--panel); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 0 11px;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
   }
-  .rm-wrap span { font-size: 12.5px; color: var(--faint); font-weight: 600; flex-shrink: 0; }
+  .rm-wrap:focus-within {
+    border-color: var(--navy); background: #fff;
+    box-shadow: 0 0 0 3px rgba(22, 42, 69, .12);
+  }
+  .rm-wrap span { font-size: 13px; color: var(--faint); font-weight: 700; flex-shrink: 0; }
   .rm-wrap input { border: 0; background: transparent; padding: 0; height: 100%; width: 100%; min-width: 0; font: 16px/1.35 inherit; color: var(--ink); outline: none; }
 
   .cov-card {
-    margin-top: 12px; border: 1px solid var(--rule-strong); border-top: 3px solid var(--accent);
-    border-radius: 10px; padding: 13px 14px; background: #fff;
+    margin-top: 14px; border: 1px solid var(--rule-strong); border-top: 3px solid var(--accent);
+    border-radius: 10px; padding: 14px 14px 15px; background: #fff;
   }
-  .cov-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .cov-head span { font-size: 11px; color: var(--faint); }
-  .shead { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 3px; }
-  .shead label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
-  .shead output { font-size: 14.8px; font-weight: 700; color: var(--navy); }
-  input[type=range] { width: 100%; accent-color: var(--navy); height: 24px; margin: 0; }
-  .srange { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+  .cov-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .cov-head span { font-size: 11.5px; color: var(--faint); font-weight: 500; }
+  .shead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 12px 0 4px; }
+  .shead label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .shead output { font-size: 15px; font-weight: 700; color: var(--navy); flex-shrink: 0; }
 
-  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  /* Consistent cross-browser range slider with 44px-friendly thumb */
+  input[type=range] {
+    width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer;
+    -webkit-appearance: none; appearance: none; accent-color: var(--navy);
+  }
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 999px; background: var(--rule);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--navy); border: 2.5px solid #fff;
+    box-shadow: 0 1px 4px rgba(20, 25, 35, .35);
+    margin-top: -8px; transition: transform .12s ease, background-color .15s ease;
+  }
+  input[type=range]::-moz-range-track {
+    height: 6px; border-radius: 999px; background: var(--rule);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--navy); border: 2.5px solid #fff;
+    box-shadow: 0 1px 4px rgba(20, 25, 35, .35);
+  }
+  .srange { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--faint); margin-top: -2px; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .chip {
     border: 1px solid var(--rule-strong); background: var(--panel); color: var(--body);
-    border-radius: 7px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    border-radius: 8px; padding: 8px 12px; min-height: 38px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
   }
   .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
 
   .calc-pill {
-    margin-top: 10px; background: var(--panel); border-left: 3px solid var(--navy);
-    border-radius: 6px; padding: 8px 10px; font-size: 12.5px; color: var(--ink);
+    margin-top: 12px; background: var(--navy-tint); border-left: 3px solid var(--navy);
+    border-radius: 6px; padding: 9px 11px; font-size: 12.8px; color: var(--ink); line-height: 1.45;
   }
-  details.faq { border: 1px solid var(--rule); border-radius: 8px; padding: 9px 11px; margin-top: 8px; background: #fff; }
-  details.faq summary { font-size: 13px; font-weight: 600; color: var(--navy); cursor: pointer; }
-  details.faq p { font-size: 12.5px; color: var(--body); margin: 6px 0 0; line-height: 1.45; }
-  details.mini { margin-top: 8px; background: var(--panel); border-radius: 7px; padding: 7px 10px; border-left: 3px solid var(--accent); }
-  details.mini summary { font-size: 12px; font-weight: 600; color: var(--navy); cursor: pointer; }
-  details.mini p { font-size: 11.8px; color: var(--body); margin: 5px 0 0; line-height: 1.4; }
+
+  /* Accessible details/summary with smooth SVG chevron */
+  details.faq { border: 1px solid var(--rule); border-radius: 9px; padding: 0; margin-top: 9px; background: #fff; overflow: hidden; }
+  details.faq summary {
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 13px; font-size: 13.5px; font-weight: 600; color: var(--navy); cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: ""; width: 16px; height: 16px; flex-shrink: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23162a45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E") center/16px 16px no-repeat;
+    transition: transform .2s ease;
+  }
+  details.faq[open] summary::after { transform: rotate(180deg); }
+  details.faq p { font-size: 13px; color: var(--body); margin: 0; padding: 0 13px 12px; line-height: 1.55; }
+
+  details.mini { margin-top: 10px; background: var(--panel); border-radius: 8px; border-left: 3px solid var(--accent); overflow: hidden; }
+  details.mini summary {
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 9px 11px; font-size: 12.5px; font-weight: 600; color: var(--navy); cursor: pointer;
+  }
+  details.mini summary::-webkit-details-marker { display: none; }
+  details.mini summary::after {
+    content: ""; width: 14px; height: 14px; flex-shrink: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23162a45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E") center/14px 14px no-repeat;
+    transition: transform .2s ease;
+  }
+  details.mini[open] summary::after { transform: rotate(180deg); }
+  details.mini p { font-size: 12.4px; color: var(--body); margin: 0; padding: 0 11px 10px; line-height: 1.5; }
+
   .warn-note {
-    margin-top: 8px; padding: 7px 10px; border-radius: 7px;
+    margin-top: 10px; padding: 9px 11px; border-radius: 7px;
     background: #fdf6ec; border-left: 3px solid var(--accent);
-    font-size: 11.8px; color: var(--ink); line-height: 1.4;
+    font-size: 12.4px; color: var(--ink); line-height: 1.45;
   }
-  .hint { font-size: 12px; color: var(--faint); margin: 6px 0 0; }
-  textarea { min-height: 70px; resize: vertical; }
+  .hint { font-size: 12.4px; color: var(--faint); margin: 7px 0 0; line-height: 1.45; }
 
   .preview {
-    background: var(--navy); color: #fff; border-radius: 10px; padding: 13px 14px;
-    border-top: 3px solid var(--accent); font-size: 12.6px; line-height: 1.55; white-space: pre-line;
+    background: var(--navy); color: #f8fafc; border-radius: 10px; padding: 14px 15px;
+    border-top: 3px solid var(--accent); font-size: 12.8px; line-height: 1.6; white-space: pre-line;
   }
   .preview strong { color: #fff; font-weight: 700; }
-  .preview-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
-  .preview-lbl { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #e2cfa8; font-weight: 700; }
+  .preview-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .preview-lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #eddab5; font-weight: 700; }
   .copy-btn {
+    display: inline-flex; align-items: center; gap: 5px;
     border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff;
-    border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    border-radius: 6px; padding: 5px 11px; min-height: 32px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
   }
+  .copy-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
   .sticky {
-    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 440px; background: rgba(255,255,255,.97);
-    border-top: 1px solid var(--rule); padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: var(--z-sticky);
+    width: 100%; max-width: 440px; background: rgba(255,255,255,.95);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--rule); box-shadow: 0 -4px 18px rgba(20, 25, 35, .07);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   }
   .btn-wa {
-    display: block; width: 100%; border: 0; border-radius: 10px; padding: 13px;
-    background: var(--wa); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer;
-    text-align: center; text-decoration: none; transition: background .15s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 100%; min-height: 52px; border: 0; border-radius: 10px; padding: 12px 14px;
+    background: var(--wa); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    text-align: center; text-decoration: none;
+    transition: background-color .15s ease, transform .1s ease;
   }
-  .btn-wa.disabled { background: #8c95a3; }
-  .btn-wa small { display: block; font-size: 11px; font-weight: 400; opacity: .92; margin-top: 2px; }
-  .wa-err { font-size: 12px; color: #b91c1c; text-align: center; margin: 0 0 6px; font-weight: 600; }
+  .btn-wa-main { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .btn-wa-main svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-wa.disabled { background: var(--wa-disabled); }
+  .btn-wa small { display: block; font-size: 11.5px; font-weight: 400; opacity: .94; margin-top: 2px; }
+  .wa-err { font-size: 12.5px; color: var(--danger); text-align: center; margin: 0 0 7px; font-weight: 600; line-height: 1.4; }
+
+  /* Desktop hover states only (no sticky hover on touch devices) */
+  @media (hover: hover) {
+    .lang-btn:hover { background: var(--panel-hover); border-color: var(--navy); }
+    .pill:hover:not(.on) { border-color: var(--rule-strong); background: #fcfbf9; }
+    .chip:hover:not(.on) { background: var(--panel-hover); border-color: var(--navy); }
+    .copy-btn:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.55); }
+    details.faq summary:hover { background: var(--panel); }
+    .btn-wa:hover:not(.disabled) { background: var(--wa-hover); }
+  }
+  .btn-wa:active { transform: scale(.99); }
+
+  /* Tablet & desktop framed presentation */
+  @media (min-width: 520px) {
+    .shell { max-width: 480px; box-shadow: 0 8px 32px rgba(22, 42, 69, .08); }
+    .sticky { max-width: 480px; }
+  }
+
+  /* Reduced motion accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
@@ -151,12 +275,16 @@ const WHATSAPP_NUMBER = '60125314315';
 <div class="shell">
   <div class="topbar">
     <span data-t="top">Pre-Quotation Checkup</span>
-    <button class="lang-btn" id="lang-btn" onclick="toggleLang()">中文</button>
+    <button type="button" class="lang-btn" id="lang-btn" aria-label="Switch language" onclick="toggleLang()">中文</button>
   </div>
 
   <section class="hero">
     <h1 data-t="h1">Tell me what you need</h1>
     <p class="lead" data-t="heroLead">Takes 2 minutes. Share your rough target and budget so I can prepare an accurate quotation comparison for our meeting. Nothing is saved online.</p>
+    <div class="trust-badge">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+      <span data-t="trustBadge">Private · Sent directly via your WhatsApp</span>
+    </div>
   </section>
 
   <!-- Step 1: Purpose -->
@@ -164,33 +292,33 @@ const WHATSAPP_NUMBER = '60125314315';
     <span class="step-tag" data-t="s1tag">Step 1 of 4</span>
     <h2 data-t="s1h">What are you looking to do?</h2>
     <div class="pills c3" id="purpose-pills">
-      <button class="pill center on" data-v="New policy" data-p="new" onclick="setPurpose('new', this)"><b data-t="pNew">New policy</b><small data-t="pNewS">Starting fresh</small></button>
-      <button class="pill center" data-v="Top-up / Upgrade" data-p="topup" onclick="setPurpose('topup', this)"><b data-t="pUp">Top-up</b><small data-t="pUpS">Add more cover</small></button>
-      <button class="pill center" data-v="Review / Replacement" data-p="review" onclick="setPurpose('review', this)"><b data-t="pRep">Review</b><small data-t="pRepS">Compare / replace</small></button>
+      <button type="button" class="pill center on" data-v="New policy" data-p="new" onclick="setPurpose('new', this)"><b data-t="pNew">New policy</b><small data-t="pNewS">Starting fresh</small></button>
+      <button type="button" class="pill center" data-v="Top-up / Upgrade" data-p="topup" onclick="setPurpose('topup', this)"><b data-t="pUp">Top-up</b><small data-t="pUpS">Add more cover</small></button>
+      <button type="button" class="pill center" data-v="Review / Replacement" data-p="review" onclick="setPurpose('review', this)"><b data-t="pRep">Review</b><small data-t="pRepS">Compare / replace</small></button>
     </div>
 
     <!-- Adaptive Top-up card -->
     <div class="cov-card hidden" id="card-topup">
       <div class="cov-head"><h3 data-t="tuH">What you already have</h3><span data-t="tuOpt">Optional</span></div>
-      <div class="fld" style="margin-top:4px">
+      <div class="fld">
         <label data-t="lIns">Current insurer</label>
         <div class="chip-row">
-          <button class="chip on" data-v="HLA" onclick="setChip('tuIns', this)">HLA</button>
-          <button class="chip" data-v="Other insurer" onclick="setChip('tuIns', this)" data-t="cOtherIns">Other insurer</button>
-          <button class="chip" data-v="Not sure" onclick="setChip('tuIns', this)" data-t="cNotSure">Not sure</button>
+          <button type="button" class="chip on" data-v="HLA" onclick="setChip('tuIns', this)">HLA</button>
+          <button type="button" class="chip" data-v="Other insurer" onclick="setChip('tuIns', this)" data-t="cOtherIns">Other insurer</button>
+          <button type="button" class="chip" data-v="Not sure" onclick="setChip('tuIns', this)" data-t="cNotSure">Not sure</button>
         </div>
       </div>
       <div class="fld">
         <label data-t="lHaveCov">Cover you already have</label>
         <div class="chip-row">
-          <button class="chip on" onclick="toggleHave('Medical Card', this)" data-t="cMed">Medical Card</button>
-          <button class="chip" onclick="toggleHave('Life', this)" data-t="hLife">Life</button>
-          <button class="chip" onclick="toggleHave('Critical Illness', this)" data-t="hCI">Critical Illness</button>
-          <button class="chip" onclick="toggleHave('PA', this)">PA</button>
+          <button type="button" class="chip on" onclick="toggleHave('Medical Card', this)" data-t="cMed">Medical Card</button>
+          <button type="button" class="chip" onclick="toggleHave('Life', this)" data-t="hLife">Life</button>
+          <button type="button" class="chip" onclick="toggleHave('Critical Illness', this)" data-t="hCI">Critical Illness</button>
+          <button type="button" class="chip" onclick="toggleHave('PA', this)">PA</button>
         </div>
       </div>
       <div class="fld">
-        <label data-t="lExistAmt">Rough existing Life / CI cover (optional)</label>
+        <label for="f-exist" data-t="lExistAmt">Rough existing Life / CI cover (optional)</label>
         <div class="rm-wrap"><span>RM</span><input id="f-exist" type="number" inputmode="numeric" min="0" data-ph="phExist" placeholder="e.g. 100000" oninput="renderPreview()"></div>
       </div>
     </div>
@@ -198,27 +326,27 @@ const WHATSAPP_NUMBER = '60125314315';
     <!-- Adaptive Review card -->
     <div class="cov-card hidden" id="card-review">
       <div class="cov-head"><h3 data-t="rvH">About your current policy</h3><span data-t="tuOpt">Optional</span></div>
-      <div class="fld" style="margin-top:4px">
+      <div class="fld">
         <label data-t="lIns">Current insurer</label>
         <div class="chip-row">
-          <button class="chip on" data-v="HLA" onclick="setChip('rvIns', this)">HLA</button>
-          <button class="chip" data-v="AIA" onclick="setChip('rvIns', this)">AIA</button>
-          <button class="chip" data-v="Prudential" onclick="setChip('rvIns', this)">Prudential</button>
-          <button class="chip" data-v="Great Eastern" onclick="setChip('rvIns', this)">Great Eastern</button>
-          <button class="chip" data-v="Other" onclick="setChip('rvIns', this)" data-t="cOther">Other</button>
+          <button type="button" class="chip on" data-v="HLA" onclick="setChip('rvIns', this)">HLA</button>
+          <button type="button" class="chip" data-v="AIA" onclick="setChip('rvIns', this)">AIA</button>
+          <button type="button" class="chip" data-v="Prudential" onclick="setChip('rvIns', this)">Prudential</button>
+          <button type="button" class="chip" data-v="Great Eastern" onclick="setChip('rvIns', this)">Great Eastern</button>
+          <button type="button" class="chip" data-v="Other" onclick="setChip('rvIns', this)" data-t="cOther">Other</button>
         </div>
       </div>
       <div class="fld">
-        <label data-t="lCurPrem">Current monthly premium</label>
+        <label for="f-curprem" data-t="lCurPrem">Current monthly premium</label>
         <div class="rm-wrap"><span>RM</span><input id="f-curprem" type="number" inputmode="numeric" min="0" data-ph="phCurPrem" placeholder="e.g. 350" oninput="renderPreview()"></div>
       </div>
       <div class="fld">
         <label data-t="lRvWhy">Main reason for reviewing</label>
         <div class="chip-row">
-          <button class="chip on" data-v="Check if cover is enough" onclick="setChip('rvWhy', this)" data-t="rvEnough">Check if cover is enough</button>
-          <button class="chip" data-v="Premium feels high" onclick="setChip('rvWhy', this)" data-t="rvHigh">Premium feels high</button>
-          <button class="chip" data-v="Medical card upgrade" onclick="setChip('rvWhy', this)" data-t="rvMed">Medical card upgrade</button>
-          <button class="chip" data-v="Second opinion" onclick="setChip('rvWhy', this)" data-t="rvSec">Second opinion</button>
+          <button type="button" class="chip on" data-v="Check if cover is enough" onclick="setChip('rvWhy', this)" data-t="rvEnough">Check if cover is enough</button>
+          <button type="button" class="chip" data-v="Premium feels high" onclick="setChip('rvWhy', this)" data-t="rvHigh">Premium feels high</button>
+          <button type="button" class="chip" data-v="Medical card upgrade" onclick="setChip('rvWhy', this)" data-t="rvMed">Medical card upgrade</button>
+          <button type="button" class="chip" data-v="Second opinion" onclick="setChip('rvWhy', this)" data-t="rvSec">Second opinion</button>
         </div>
       </div>
       <div class="warn-note" data-t="rvWarn">Important: Never cancel an existing policy before any new cover is approved and in force.</div>
@@ -230,16 +358,16 @@ const WHATSAPP_NUMBER = '60125314315';
     <span class="step-tag" data-t="s2tag">Step 2 of 4</span>
     <h2 data-t="s2h">Quick details for your quote</h2>
     <div class="grid2">
-      <div class="fld" style="margin-top:0"><label data-t="lName">Your name</label><input class="inp" id="f-name" data-ph="phName" placeholder="e.g. Alex" oninput="renderPreview()"></div>
-      <div class="fld" style="margin-top:0"><label data-t="lDob">Date of birth</label><input class="inp" id="f-dob" type="date" oninput="renderPreview()"></div>
+      <div class="fld"><label for="f-name"><span data-t="lName" style="color:inherit;font-weight:600">Your name</span><span class="req" aria-hidden="true">*</span></label><input class="inp" id="f-name" autocomplete="name" data-ph="phName" placeholder="e.g. Alex" oninput="renderPreview()"></div>
+      <div class="fld"><label for="f-dob"><span data-t="lDob" style="color:inherit;font-weight:600">Date of birth</span><span class="req" aria-hidden="true">*</span></label><input class="inp" id="f-dob" type="date" oninput="renderPreview()"></div>
     </div>
     <div class="fld">
-      <label data-t="lOcc">Occupation</label>
-      <div class="chip-row" style="margin-top:2px;margin-bottom:6px" id="occ-chips">
-        <button class="chip" data-v="Office / Admin" onclick="pickOcc(this)" data-t="oOff">Office / Admin</button>
-        <button class="chip" data-v="Business / Self-employed" onclick="pickOcc(this)" data-t="oBiz">Business / Self-employed</button>
-        <button class="chip" data-v="Outdoor / Site" onclick="pickOcc(this)" data-t="oOut">Outdoor / Site</button>
-        <button class="chip" data-v="Retired / Homemaker" onclick="pickOcc(this)" data-t="oRet">Retired / Homemaker</button>
+      <label for="f-occ"><span data-t="lOcc" style="color:inherit;font-weight:600">Occupation</span><span class="req" aria-hidden="true">*</span></label>
+      <div class="chip-row" style="margin-top:2px;margin-bottom:8px" id="occ-chips">
+        <button type="button" class="chip" data-v="Office / Admin" onclick="pickOcc(this)" data-t="oOff">Office / Admin</button>
+        <button type="button" class="chip" data-v="Business / Self-employed" onclick="pickOcc(this)" data-t="oBiz">Business / Self-employed</button>
+        <button type="button" class="chip" data-v="Outdoor / Site" onclick="pickOcc(this)" data-t="oOut">Outdoor / Site</button>
+        <button type="button" class="chip" data-v="Retired / Homemaker" onclick="pickOcc(this)" data-t="oRet">Retired / Homemaker</button>
       </div>
       <input class="inp" id="f-occ" data-ph="phOcc" placeholder="Or type your exact job title" oninput="clearOccChips();renderPreview()">
     </div>
@@ -247,41 +375,41 @@ const WHATSAPP_NUMBER = '60125314315';
       <div class="fld">
         <label data-t="lGender">Gender</label>
         <div class="chip-row">
-          <button class="chip on" data-v="Male" onclick="setChip('gender', this)" data-t="cMale">Male</button>
-          <button class="chip" data-v="Female" onclick="setChip('gender', this)" data-t="cFemale">Female</button>
+          <button type="button" class="chip on" data-v="Male" onclick="setChip('gender', this)" data-t="cMale">Male</button>
+          <button type="button" class="chip" data-v="Female" onclick="setChip('gender', this)" data-t="cFemale">Female</button>
         </div>
       </div>
       <div class="fld">
         <label data-t="lSmoke">Smoker?</label>
         <div class="chip-row">
-          <button class="chip on" data-v="Non-smoker" onclick="setChip('smoke', this)" data-t="cNo">No</button>
-          <button class="chip" data-v="Smoker" onclick="setChip('smoke', this)" data-t="cYes">Yes</button>
+          <button type="button" class="chip on" data-v="Non-smoker" onclick="setChip('smoke', this)" data-t="cNo">No</button>
+          <button type="button" class="chip" data-v="Smoker" onclick="setChip('smoke', this)" data-t="cYes">Yes</button>
         </div>
       </div>
     </div>
     <div class="fld">
       <label data-t="lHealth">Health status</label>
       <div class="chip-row">
-        <button class="chip on" data-v="Healthy" onclick="setHealth('Healthy', this)" data-t="cHealthy">Healthy</button>
-        <button class="chip" data-v="Existing illness" onclick="setHealth('Existing illness', this)" data-t="cIll">Existing illness / medical history</button>
+        <button type="button" class="chip on" data-v="Healthy" onclick="setHealth('Healthy', this)" data-t="cHealthy">Healthy</button>
+        <button type="button" class="chip" data-v="Existing illness" onclick="setHealth('Existing illness', this)" data-t="cIll">Existing illness / medical history</button>
       </div>
     </div>
     <div class="fld hidden" id="health-note-wrap">
-      <label data-t="lHNote">Brief health note (optional)</label>
+      <label for="f-hnote" data-t="lHNote">Brief health note (optional)</label>
       <input class="inp" id="f-hnote" data-ph="phHNote" placeholder="e.g. high blood pressure, cholesterol, past surgery" oninput="renderPreview()">
     </div>
     <div class="grid2">
       <div class="fld">
-        <label data-t="lSpend">Monthly household spending</label>
+        <label for="f-spend" data-t="lSpend">Monthly household spending</label>
         <div class="rm-wrap"><span>RM</span><input id="f-spend" type="number" inputmode="numeric" min="0" placeholder="4000" oninput="renderPreview()"></div>
       </div>
       <div class="fld">
-        <label data-t="lBudget">Desired monthly budget</label>
+        <label for="f-budget" data-t="lBudget">Desired monthly budget</label>
         <div class="rm-wrap"><span>RM</span><input id="f-budget" type="number" inputmode="numeric" min="0" placeholder="300" oninput="renderPreview()"></div>
       </div>
     </div>
     <div class="fld">
-      <label data-t="lKids">Children / dependants</label>
+      <label for="f-kids" data-t="lKids">Children / dependants</label>
       <input class="inp" id="f-kids" type="number" inputmode="numeric" min="0" max="10" placeholder="0" oninput="renderPreview()">
     </div>
   </section>
@@ -292,43 +420,43 @@ const WHATSAPP_NUMBER = '60125314315';
     <h2 id="s3-heading" data-t="s3h">What coverage do you want?</h2>
     <p class="lead" data-t="s3l">Tap one or more. Only the options you pick will open below.</p>
     <div class="pills c2">
-      <button class="pill on" onclick="toggleCov('prot', this)"><b data-t="cProt">Protection</b><small data-t="cProtS">Life, TPD, CI &amp; PA</small></button>
-      <button class="pill" onclick="toggleCov('med', this)"><b data-t="cMed">Medical Card</b><small data-t="cMedS">Hospital &amp; surgical bills</small></button>
-      <button class="pill" onclick="toggleCov('mlta', this)"><b data-t="cMlta">MLTA</b><small data-t="cMltaS">Home loan protection</small></button>
-      <button class="pill" onclick="toggleCov('leg', this)"><b data-t="cLeg">Legacy Plan</b><small data-t="cLegS">Estate &amp; wealth transfer</small></button>
-      <button class="pill" onclick="toggleCov('sav', this)"><b data-t="cSav">Savings / Education</b><small data-t="cSavS">Child university or lump sum</small></button>
-      <button class="pill" onclick="toggleCov('ret', this)"><b data-t="cRet">Retirement</b><small data-t="cRetS">Future monthly spending</small></button>
+      <button type="button" class="pill on" onclick="toggleCov('prot', this)"><b data-t="cProt">Protection</b><small data-t="cProtS">Life, TPD, CI &amp; PA</small></button>
+      <button type="button" class="pill" onclick="toggleCov('med', this)"><b data-t="cMed">Medical Card</b><small data-t="cMedS">Hospital &amp; surgical bills</small></button>
+      <button type="button" class="pill" onclick="toggleCov('mlta', this)"><b data-t="cMlta">MLTA</b><small data-t="cMltaS">Home loan protection</small></button>
+      <button type="button" class="pill" onclick="toggleCov('leg', this)"><b data-t="cLeg">Legacy Plan</b><small data-t="cLegS">Estate &amp; wealth transfer</small></button>
+      <button type="button" class="pill" onclick="toggleCov('sav', this)"><b data-t="cSav">Savings / Education</b><small data-t="cSavS">Child university or lump sum</small></button>
+      <button type="button" class="pill" onclick="toggleCov('ret', this)"><b data-t="cRet">Retirement</b><small data-t="cRetS">Future monthly spending</small></button>
     </div>
 
     <!-- Protection Detail (Life, TPD, CI, PA separate + "Not sure" toggle) -->
     <div class="cov-card" id="card-prot">
       <div class="cov-head"><h3 data-t="cProt">Protection</h3><span>Life · TPD · CI · PA</span></div>
       <div class="chip-row" style="margin-top:2px;margin-bottom:6px">
-        <button class="chip on" onclick="setProtMode('pick', this)" data-t="pmPick">Choose my amounts</button>
-        <button class="chip" onclick="setProtMode('advise', this)" data-t="pmAdvise">Not sure, let Andre advise</button>
+        <button type="button" class="chip on" onclick="setProtMode('pick', this)" data-t="pmPick">Choose my amounts</button>
+        <button type="button" class="chip" onclick="setProtMode('advise', this)" data-t="pmAdvise">Not sure, let Andre advise</button>
       </div>
       <div id="prot-sliders">
-      <div class="shead"><label data-t="lLife">Desired Life cover</label><output id="o-life">RM 200,000</output></div>
+      <div class="shead"><label for="r-life" data-t="lLife">Desired Life cover</label><output id="o-life">RM 200,000</output></div>
       <input type="range" id="r-life" min="0" max="1500000" step="50000" value="200000" oninput="S.protTouched=true;updSliders()">
       <div class="srange"><span data-t="sNone">None</span><span>RM 500k</span><span>RM 1.5M</span></div>
 
-      <div class="shead"><label data-t="lTPD">Desired TPD + OAD cover</label><output id="o-tpd">RM 200,000</output></div>
+      <div class="shead"><label for="r-tpd" data-t="lTPD">Desired TPD + OAD cover</label><output id="o-tpd">RM 200,000</output></div>
       <input type="range" id="r-tpd" min="0" max="1500000" step="50000" value="200000" oninput="S.protTouched=true;updSliders()">
       <div class="srange"><span data-t="sNone">None</span><span>RM 500k</span><span>RM 1.5M</span></div>
 
-      <div class="shead"><label data-t="lCI">Desired Critical Illness (CI)</label><output id="o-ci">RM 150,000</output></div>
+      <div class="shead"><label for="r-ci" data-t="lCI">Desired Critical Illness (CI)</label><output id="o-ci">RM 150,000</output></div>
       <input type="range" id="r-ci" min="0" max="1000000" step="50000" value="150000" oninput="S.protTouched=true;updSliders()">
       <div class="srange"><span data-t="sNone">None</span><span>RM 300k</span><span>RM 1M</span></div>
 
       <div class="fld">
         <label data-t="lCIStage">CI Stage preference</label>
         <div class="chip-row">
-          <button class="chip on" data-v="Advanced stage (Power CI)" onclick="setChip('cistage', this)" data-t="ciAdv">Advanced stage</button>
-          <button class="chip" data-v="Early + Advanced (180 CI)" onclick="setChip('cistage', this)" data-t="ciMulti">Early + Advanced</button>
+          <button type="button" class="chip on" data-v="Advanced stage (Power CI)" onclick="setChip('cistage', this)" data-t="ciAdv">Advanced stage</button>
+          <button type="button" class="chip" data-v="Early + Advanced (180 CI)" onclick="setChip('cistage', this)" data-t="ciMulti">Early + Advanced</button>
         </div>
       </div>
 
-      <div class="shead"><label data-t="lPA">Personal Accident (PA)</label><output id="o-pa">RM 100,000</output></div>
+      <div class="shead"><label for="r-pa" data-t="lPA">Personal Accident (PA)</label><output id="o-pa">RM 100,000</output></div>
       <input type="range" id="r-pa" min="0" max="500000" step="50000" value="100000" oninput="S.protTouched=true;updSliders()">
       <div class="srange"><span data-t="sNone">None</span><span>RM 250k</span><span>RM 500k</span></div>
       </div>
@@ -338,26 +466,26 @@ const WHATSAPP_NUMBER = '60125314315';
     <!-- Medical Card Detail (RM 180 / RM 200, RM 2.5k / RM 5k, MediCash ILP only) -->
     <div class="cov-card hidden" id="card-med">
       <div class="cov-head"><h3 data-t="cMed">Medical Card</h3><span>HLA Hospital &amp; Surgical</span></div>
-      <div class="fld" style="margin-top:4px">
+      <div class="fld">
         <label data-t="lRoom">Preferred room &amp; plan</label>
         <div class="chip-row">
-          <button class="chip" data-v="RM 180/day (MediStarter · Yearly Renewable)" onclick="setRoom('180', this)">RM 180 (MediStarter)</button>
-          <button class="chip on" data-v="RM 200/day (MSIII 200 · ILP · RM 1M/yr)" onclick="setRoom('200', this)">RM 200 (MSIII ILP)</button>
+          <button type="button" class="chip" data-v="RM 180/day (MediStarter · Yearly Renewable)" onclick="setRoom('180', this)">RM 180 (MediStarter)</button>
+          <button type="button" class="chip on" data-v="RM 200/day (MSIII 200 · ILP · RM 1M/yr)" onclick="setRoom('200', this)">RM 200 (MSIII ILP)</button>
         </div>
       </div>
       <div class="fld">
         <label data-t="lDed">Deductible (once per rider year)</label>
         <div class="chip-row">
-          <button class="chip on" data-v="RM 2,500 / yr" onclick="setChip('ded', this)">RM 2,500</button>
-          <button class="chip" data-v="RM 5,000 / yr" onclick="setChip('ded', this)">RM 5,000</button>
+          <button type="button" class="chip on" data-v="RM 2,500 / yr" onclick="setChip('ded', this)">RM 2,500</button>
+          <button type="button" class="chip" data-v="RM 5,000 / yr" onclick="setChip('ded', this)">RM 5,000</button>
         </div>
         <p class="hint" data-t="dedHint">Outpatient cancer, kidney dialysis &amp; emergency evacuation are exempt from deductible.</p>
       </div>
       <div class="fld" id="mcash-wrap">
         <label data-t="lMCash">Include MediCash Relief cash rider? (ILP only)</label>
         <div class="chip-row">
-          <button class="chip on" data-v="Yes" onclick="setChip('mcash', this)" data-t="cYes">Yes</button>
-          <button class="chip" data-v="No" onclick="setChip('mcash', this)" data-t="cNo">No</button>
+          <button type="button" class="chip on" data-v="Yes" onclick="setChip('mcash', this)" data-t="cYes">Yes</button>
+          <button type="button" class="chip" data-v="No" onclick="setChip('mcash', this)" data-t="cNo">No</button>
         </div>
         <details class="mini">
           <summary data-t="mcSum">What is MediCash Relief?</summary>
@@ -370,17 +498,17 @@ const WHATSAPP_NUMBER = '60125314315';
     <!-- MLTA Detail -->
     <div class="cov-card hidden" id="card-mlta">
       <div class="cov-head"><h3 data-t="cMlta">MLTA</h3><span data-t="cMltaS">Home loan protection</span></div>
-      <div class="shead"><label data-t="lLoan">Home loan amount to cover</label><output id="o-mlta">RM 500,000</output></div>
+      <div class="shead"><label for="r-mlta" data-t="lLoan">Home loan amount to cover</label><output id="o-mlta">RM 500,000</output></div>
       <input type="range" id="r-mlta" min="150000" max="2000000" step="50000" value="500000" oninput="updSliders()">
       <div class="srange"><span>RM 150k</span><span>RM 1M</span><span>RM 2M</span></div>
       <div class="fld">
         <label data-t="lLoanYrs">Loan tenure (years)</label>
         <div class="chip-row">
-          <button class="chip" data-v="15 years" onclick="setChip('mltayrs', this)">15 yrs</button>
-          <button class="chip" data-v="20 years" onclick="setChip('mltayrs', this)">20 yrs</button>
-          <button class="chip" data-v="25 years" onclick="setChip('mltayrs', this)">25 yrs</button>
-          <button class="chip on" data-v="30 years" onclick="setChip('mltayrs', this)">30 yrs</button>
-          <button class="chip" data-v="35 years" onclick="setChip('mltayrs', this)">35 yrs</button>
+          <button type="button" class="chip" data-v="15 years" onclick="setChip('mltayrs', this)">15 yrs</button>
+          <button type="button" class="chip" data-v="20 years" onclick="setChip('mltayrs', this)">20 yrs</button>
+          <button type="button" class="chip" data-v="25 years" onclick="setChip('mltayrs', this)">25 yrs</button>
+          <button type="button" class="chip on" data-v="30 years" onclick="setChip('mltayrs', this)">30 yrs</button>
+          <button type="button" class="chip" data-v="35 years" onclick="setChip('mltayrs', this)">35 yrs</button>
         </div>
       </div>
     </div>
@@ -388,16 +516,16 @@ const WHATSAPP_NUMBER = '60125314315';
     <!-- Legacy Plan Detail -->
     <div class="cov-card hidden" id="card-leg">
       <div class="cov-head"><h3 data-t="cLeg">Legacy Plan</h3><span data-t="cLegS">Estate &amp; wealth transfer</span></div>
-      <div class="shead"><label data-t="lLegAmt">Desired legacy sum assured</label><output id="o-leg">RM 500,000</output></div>
+      <div class="shead"><label for="r-leg" data-t="lLegAmt">Desired legacy sum assured</label><output id="o-leg">RM 500,000</output></div>
       <input type="range" id="r-leg" min="250000" max="3000000" step="50000" value="500000" oninput="updSliders()">
       <div class="srange"><span>RM 250k</span><span>RM 1.5M</span><span>RM 3M</span></div>
       <div class="fld">
         <label data-t="lPayTerm">Preferred payment term</label>
         <div class="chip-row">
-          <button class="chip" data-v="6 years" onclick="setChip('legpay', this)">6 yrs</button>
-          <button class="chip on" data-v="10 years" onclick="setChip('legpay', this)">10 yrs</button>
-          <button class="chip" data-v="15 years" onclick="setChip('legpay', this)">15 yrs</button>
-          <button class="chip" data-v="20 years" onclick="setChip('legpay', this)">20 yrs</button>
+          <button type="button" class="chip" data-v="6 years" onclick="setChip('legpay', this)">6 yrs</button>
+          <button type="button" class="chip on" data-v="10 years" onclick="setChip('legpay', this)">10 yrs</button>
+          <button type="button" class="chip" data-v="15 years" onclick="setChip('legpay', this)">15 yrs</button>
+          <button type="button" class="chip" data-v="20 years" onclick="setChip('legpay', this)">20 yrs</button>
         </div>
       </div>
     </div>
@@ -405,26 +533,26 @@ const WHATSAPP_NUMBER = '60125314315';
     <!-- Savings / Education Detail -->
     <div class="cov-card hidden" id="card-sav">
       <div class="cov-head"><h3 data-t="cSav">Savings / Education</h3><span>HLA Wealth &amp; Savings</span></div>
-      <div class="fld" style="margin-top:4px"><label data-t="lGoal">What are you saving for?</label><input class="inp" id="f-sgoal" data-ph="phGoal" placeholder="e.g. Child university fund" oninput="renderPreview()"></div>
-      <div class="shead"><label data-t="lSTarget">Target fund amount</label><output id="o-sav">RM 150,000</output></div>
+      <div class="fld"><label for="f-sgoal" data-t="lGoal">What are you saving for?</label><input class="inp" id="f-sgoal" data-ph="phGoal" placeholder="e.g. Child university fund" oninput="renderPreview()"></div>
+      <div class="shead"><label for="r-sav" data-t="lSTarget">Target fund amount</label><output id="o-sav">RM 150,000</output></div>
       <input type="range" id="r-sav" min="50000" max="1000000" step="25000" value="150000" oninput="updSliders()">
       <div class="srange"><span>RM 50k</span><span>RM 300k</span><span>RM 1M</span></div>
       <div class="fld">
         <label data-t="lPayTerm">Preferred payment term</label>
         <div class="chip-row">
-          <button class="chip" data-v="6 years" onclick="setChip('spay', this)">6 yrs</button>
-          <button class="chip on" data-v="10 years" onclick="setChip('spay', this)">10 yrs</button>
-          <button class="chip" data-v="15 years" onclick="setChip('spay', this)">15 yrs</button>
-          <button class="chip" data-v="20 years" onclick="setChip('spay', this)">20 yrs</button>
+          <button type="button" class="chip" data-v="6 years" onclick="setChip('spay', this)">6 yrs</button>
+          <button type="button" class="chip on" data-v="10 years" onclick="setChip('spay', this)">10 yrs</button>
+          <button type="button" class="chip" data-v="15 years" onclick="setChip('spay', this)">15 yrs</button>
+          <button type="button" class="chip" data-v="20 years" onclick="setChip('spay', this)">20 yrs</button>
         </div>
       </div>
       <div class="fld">
         <label data-t="lSHorizon">When do you need the money?</label>
         <div class="chip-row">
-          <button class="chip" data-v="In 10 years" onclick="setChip('shor', this)">10 yrs</button>
-          <button class="chip on" data-v="In 15 years" onclick="setChip('shor', this)">15 yrs</button>
-          <button class="chip" data-v="In 20 years" onclick="setChip('shor', this)">20 yrs</button>
-          <button class="chip" data-v="In 30 years" onclick="setChip('shor', this)">30 yrs</button>
+          <button type="button" class="chip" data-v="In 10 years" onclick="setChip('shor', this)">10 yrs</button>
+          <button type="button" class="chip on" data-v="In 15 years" onclick="setChip('shor', this)">15 yrs</button>
+          <button type="button" class="chip" data-v="In 20 years" onclick="setChip('shor', this)">20 yrs</button>
+          <button type="button" class="chip" data-v="In 30 years" onclick="setChip('shor', this)">30 yrs</button>
         </div>
       </div>
     </div>
@@ -432,31 +560,31 @@ const WHATSAPP_NUMBER = '60125314315';
     <!-- Retirement Detail (monthly spending + surviving years!) -->
     <div class="cov-card hidden" id="card-ret">
       <div class="cov-head"><h3 data-t="cRet">Retirement</h3><span>Future Monthly Spending</span></div>
-      <div class="shead"><label data-t="lRSpend">Desired monthly spending in retirement (today's RM)</label><output id="o-ret">RM 5,000 / mo</output></div>
+      <div class="shead"><label for="r-ret" data-t="lRSpend">Desired monthly spending in retirement (today's RM)</label><output id="o-ret">RM 5,000 / mo</output></div>
       <input type="range" id="r-ret" min="2000" max="20000" step="500" value="5000" oninput="updSliders()">
       <div class="srange"><span>RM 2k</span><span>RM 10k</span><span>RM 20k</span></div>
       <div class="fld">
         <label data-t="lRAge">Target retirement age</label>
         <div class="chip-row">
-          <button class="chip" data-v="55" onclick="setRetAge(55, this)">Age 55</button>
-          <button class="chip on" data-v="60" onclick="setRetAge(60, this)">Age 60</button>
-          <button class="chip" data-v="65" onclick="setRetAge(65, this)">Age 65</button>
+          <button type="button" class="chip" data-v="55" onclick="setRetAge(55, this)">Age 55</button>
+          <button type="button" class="chip on" data-v="60" onclick="setRetAge(60, this)">Age 60</button>
+          <button type="button" class="chip" data-v="65" onclick="setRetAge(65, this)">Age 65</button>
         </div>
       </div>
       <div class="fld">
         <label data-t="lRYrs">Years in retirement (surviving years)</label>
         <div class="chip-row">
-          <button class="chip" data-v="15" onclick="setRetYrs(15, this)">15 yrs</button>
-          <button class="chip on" data-v="20" onclick="setRetYrs(20, this)">20 yrs</button>
-          <button class="chip" data-v="25" onclick="setRetYrs(25, this)">25 yrs</button>
-          <button class="chip" data-v="30" onclick="setRetYrs(30, this)">30 yrs</button>
+          <button type="button" class="chip" data-v="15" onclick="setRetYrs(15, this)">15 yrs</button>
+          <button type="button" class="chip on" data-v="20" onclick="setRetYrs(20, this)">20 yrs</button>
+          <button type="button" class="chip" data-v="25" onclick="setRetYrs(25, this)">25 yrs</button>
+          <button type="button" class="chip" data-v="30" onclick="setRetYrs(30, this)">30 yrs</button>
         </div>
       </div>
       <div class="fld">
-        <label data-t="lRTarget">Desired retirement saving target (optional)</label>
+        <label for="f-rtarget" data-t="lRTarget">Desired retirement saving target (optional)</label>
         <div class="rm-wrap"><span>RM</span><input id="f-rtarget" type="number" inputmode="numeric" min="0" data-ph="phRTarget" placeholder="e.g. 1000000" oninput="renderPreview()"></div>
       </div>
-      <div class="calc-pill" id="ret-est"></div>
+      <div class="calc-pill" id="ret-est" aria-live="polite"></div>
     </div>
   </section>
 
@@ -489,16 +617,19 @@ const WHATSAPP_NUMBER = '60125314315';
   <section class="sec">
     <span class="step-tag" data-t="s4tag">Step 4 of 4</span>
     <h2 data-t="s4h">Existing cover or questions</h2>
-    <div class="fld" style="margin-top:8px">
-      <label data-t="lNotes">Anything else I should know? (optional)</label>
+    <div class="fld">
+      <label for="f-notes" data-t="lNotes">Anything else I should know? (optional)</label>
       <textarea id="f-notes" data-ph="phNotes" placeholder="e.g. Already have company medical card, or want to compare with my current policy..." oninput="renderPreview()"></textarea>
     </div>
 
-    <div class="fld" style="margin-top:14px">
+    <div class="fld" style="margin-top:16px">
       <div class="preview">
         <div class="preview-top">
           <span class="preview-lbl" data-t="prevLbl">Summary that will be sent to Andre</span>
-          <button class="copy-btn" id="copy-btn" onclick="copySummary()" data-t="copyBtn">Copy</button>
+          <button type="button" class="copy-btn" id="copy-btn" onclick="copySummary()">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.5"/><path d="M4 13V4.5A1.5 1.5 0 0 1 5.5 3H13"/></svg>
+            <span id="copy-btn-txt" data-t="copyBtn">Copy</span>
+          </button>
         </div>
         <div id="prev-txt"></div>
       </div>
@@ -507,11 +638,14 @@ const WHATSAPP_NUMBER = '60125314315';
 </div>
 
 <div class="sticky">
-  <div class="wa-err hidden" id="wa-err"></div>
-  <a class="btn-wa disabled" id="wa-btn" href="#" onclick="sendWA(event)">
-    <span data-t="waBtn">Send my needs to Andre on WhatsApp</span>
+  <div class="wa-err hidden" id="wa-err" role="status" aria-live="polite"></div>
+  <button type="button" class="btn-wa disabled" id="wa-btn" aria-disabled="true" onclick="sendWA(event)">
+    <span class="btn-wa-main">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.08.13.08.73-.17 1.43z"/></svg>
+      <span data-t="waBtn">Send my needs to Andre on WhatsApp</span>
+    </span>
     <small data-t="waSub">Opens WhatsApp pre-filled. Nothing is stored online.</small>
-  </a>
+  </button>
 </div>
 
 <script>
@@ -546,6 +680,7 @@ const T = {
   en: {
     top: 'Pre-Quotation Checkup', h1: 'Tell me what you need',
     heroLead: 'Takes 2 minutes. Share your rough target and budget so I can prepare an accurate quotation comparison for our meeting. Nothing is saved online.',
+    trustBadge: 'Private · Sent directly via your WhatsApp',
     s1tag: 'Step 1 of 4', s1h: 'What are you looking to do?',
     pNew: 'New policy', pNewS: 'Starting fresh', pUp: 'Top-up', pUpS: 'Add more cover', pRep: 'Review', pRepS: 'Compare / replace',
     tuH: 'What you already have', tuOpt: 'Optional', lIns: 'Current insurer', cOtherIns: 'Other insurer', cNotSure: 'Not sure',
@@ -598,6 +733,7 @@ const T = {
   zh: {
     top: '报价前需求了解', h1: '告诉我您需要什么保障',
     heroLead: '只需 2 分钟。写下您大概的目标与预算，方便我为您准备准确的方案对比。所有资料仅留在您手机上，不会上传。',
+    trustBadge: '私密安全 · 直接通过您的 WhatsApp 发送',
     s1tag: '第 1 步（共 4 步）', s1h: '您这次想规划什么？',
     pNew: '新保单', pNewS: '首次投保', pUp: '加保 / 升级', pUpS: '提高现有保额', pRep: '检视 / 更换', pRepS: '对比现有保单',
     tuH: '您目前已有的保障', tuOpt: '选填', lIns: '目前投保公司', cOtherIns: '其他保险公司', cNotSure: '不确定',
@@ -653,6 +789,7 @@ const rm = n => 'RM ' + Math.round(n).toLocaleString('en-US');
 
 function toggleLang() {
   S.lang = S.lang === 'en' ? 'zh' : 'en';
+  document.documentElement.lang = S.lang === 'zh' ? 'zh-Hans' : 'en';
   document.getElementById('lang-btn').textContent = S.lang === 'en' ? '中文' : 'EN';
   const dict = T[S.lang];
   document.querySelectorAll('[data-t]').forEach(el => {
@@ -914,8 +1051,14 @@ function checkReady() {
   const anyCov = Object.values(S.cov).some(Boolean);
   const ok = Boolean(name && age != null && occ && anyCov);
   const btn = document.getElementById('wa-btn');
-  if (btn) btn.classList.toggle('disabled', !ok);
+  if (btn) {
+    btn.classList.toggle('disabled', !ok);
+    btn.setAttribute('aria-disabled', String(!ok));
+  }
   if (ok) document.getElementById('wa-err').classList.add('hidden');
+  document.querySelectorAll('.pill, .chip').forEach(el => {
+    el.setAttribute('aria-pressed', String(el.classList.contains('on')));
+  });
   return { ok, name, age, occ, anyCov };
 }
 
@@ -928,11 +1071,11 @@ function renderPreview() {
 }
 
 function copySummary() {
-  const btn = document.getElementById('copy-btn');
+  const lbl = document.getElementById('copy-btn-txt');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(buildMessage()).then(() => {
-      btn.textContent = S.lang === 'zh' ? '已复制' : 'Copied!';
-      setTimeout(() => { btn.textContent = T[S.lang].copyBtn; }, 1600);
+      lbl.textContent = S.lang === 'zh' ? '已复制' : 'Copied!';
+      setTimeout(() => { lbl.textContent = T[S.lang].copyBtn; }, 1600);
     });
   }
 }
