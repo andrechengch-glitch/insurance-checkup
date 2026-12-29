@@ -940,8 +940,9 @@ function copySummary() {
 function sendWA(e) {
   e.preventDefault();
   const r = checkReady();
+  const err = document.getElementById('wa-err');
   if (!r.ok) {
-    const err = document.getElementById('wa-err');
+    err.style.color = '#b91c1c';
     err.textContent = S.lang === 'zh'
       ? '请先填写您的称呼、出生日期、职业，并至少选择一项保障。'
       : 'Please enter your name, date of birth, occupation, and select at least one coverage type first.';
@@ -950,8 +951,25 @@ function sendWA(e) {
     if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (target.focus) target.focus(); }
     return;
   }
-  const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=` : 'https://wa.me/?text=';
-  window.location.href = base + encodeURIComponent(buildMessage());
+  const msg = buildMessage();
+  const enc = encodeURIComponent(msg);
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const phoneParam = WHATSAPP_NUMBER ? `phone=${WHATSAPP_NUMBER}&` : '';
+  if (isMobile) {
+    window.location.href = `https://api.whatsapp.com/send?${phoneParam}text=${enc}`;
+  } else {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).catch(() => {});
+    }
+    err.style.color = '#162a45';
+    err.textContent = S.lang === 'zh'
+      ? '正在打开 WhatsApp 网页版（内容也已自动复制，如未自动填入可直接粘贴）。'
+      : 'Opening WhatsApp Web (summary also copied; press Ctrl+V / Cmd+V if needed).';
+    err.classList.remove('hidden');
+    const webUrl = `https://web.whatsapp.com/send?${phoneParam}text=${enc}`;
+    const win = window.open(webUrl, '_blank', 'noopener');
+    if (!win) window.location.href = webUrl;
+  }
 }
 
 const initP = new URLSearchParams(location.search).get('purpose');
